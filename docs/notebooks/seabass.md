@@ -17,6 +17,8 @@ kernelspec:
 
 **Authors:** Anna Windle (NASA, SSAI), Michael Maniscalco (NASA, SSAI)
 
+Last updated: August 17, 2026
+
 <div class="alert alert-success" role="alert">
 
 The following notebooks are **prerequisites** for this tutorial.
@@ -85,21 +87,8 @@ Now, we'll import the [SeaBASS Utilities python package][seabass_software]. The 
 </div>
 
 ```{code-cell} ipython3
----
-collapsed: true
-jupyter:
-  outputs_hidden: true
----
-!pip install https://seabass.gsfc.nasa.gov/wiki/seabass_tools/sb_utilities-0.0.4.tar.gz
-```
-
-```{code-cell} ipython3
-import sys
-sys.path.append("/oceandata-notebooks/notebooks/sb_utilities")
-```
-
-```{code-cell} ipython3
-!pip install timezonefinder geopandas
+#!pip install https://seabass.gsfc.nasa.gov/wiki/seabass_tools/sb_utilities-0.0.4.tar.gz
+!pip install /home/jovyan/oceandata-notebooks/notebooks/sb_utilities-0.0.5.tar.gz
 ```
 
 ```{code-cell} ipython3
@@ -135,9 +124,7 @@ We can view the docstring of a particular function by running:
 
 +++
 
-The `earthaccess` Python library can be used to search for and download SeaBASS files through NASA's Common Metadata Repository (CMR). However, the CMR metadata is occasionally out of sync with the SeaBASS archive. For example, newly added files in the Ocean Data Processing System (ODPS) may not yet be indexed in CMR, while files that have been removed from ODPS may still have corresponding metadata records in CMR. As a result, searches performed with `earthaccess` may not always reflect the current contents of the SeaBASS archive.
-
-Let's search for SeaBASS data using the `short_name` "PVST_PSST" which stands for PACE Validation Science Team (PVST) PACE Sargasso Sea Team (PSST). 
+The `earthaccess` Python library can be used to search for and download SeaBASS files through NASA's Common Metadata Repository (CMR). Let's search for SeaBASS data using the `short_name` "PVST_PSST" which stands for PACE Validation Science Team (PVST) PACE Sargasso Sea Team (PSST). 
 
 You can search for other SeaBASS data hosted by 'OB_DAAC' on Earthdata CMR Search: https://cmr.earthdata.nasa.gov/search/site/collections/directory/OB_DAAC/gov.nasa.eosdis
 
@@ -154,7 +141,7 @@ len(results)
 You can see there are 66 corresponding files. Let's open them
 
 ```{code-cell} ipython3
-paths = earthaccess.open(results, "seabass_data")
+paths = earthaccess.open(results)
 print(len(paths))
 ```
 
@@ -167,13 +154,12 @@ sb_files = [
 ]
 
 print(len(sb_files))
+print(sb_files[0:20])
 ```
 
-```{code-cell} ipython3
-sb_files
-```
+We can see from the filenames that some have "HPRO" and "DALEC" in the filename. These are two different instruments that measure in situ radiometry. 
 
-We can see from the filenames that some have "HPRO" and "DALEC" in the filename. Let's open the first file with "Rrs" and "HPRO" in the filename using `sb_read()`:
+Let's open the first file with "Rrs" and "HPRO" in the filename using `sb_read()`:
 
 ```{code-cell} ipython3
 sb_rrs_hpro = sb.sb_read(next(p for p in sb_files if "HPRO" in str(p) and "Rrs" in str(p)))
@@ -195,7 +181,7 @@ sb_rrs_hpro.headers
 sb_rrs_hpro.variables
 ```
 
-From these metadata, we can learn that this particular .sb file contains radiometric measurements collected with a Sea-Bird Scientific HyperPro II profiler during the AE2611 cruise at 32.1875° N, 64.5083° W. The measurements were collected on 2026-04-26, beginning at 17:09:41 GMT and ending at 17:13:13 GMT. The dataset was submitted to SeaBASS by Eric Hochberg (ASU BIOS) on 2026-06-17.
+From these metadata, we can learn that this particular SeaBASS file contains radiometric measurements collected with a Sea-Bird Scientific HyperPro II profiler during the AE2611 cruise at 32.1875° N, 64.5083° W. The measurements were collected on 2026-04-26, beginning at 17:09:41 GMT and ending at 17:13:13 GMT. The dataset was submitted to SeaBASS by Eric Hochberg (ASU BIOS) on 2026-06-17.
 
 +++
 
@@ -223,9 +209,9 @@ plt.tight_layout()
 plt.show()
 ```
 
-In situ radiometry data can be collected using a variety of measurement approaches. The previous `.sb` file contained radiometric observations collected at a single location. However, some `.sb` files contain continuous measurements collected across both time and space, such as observations collected from moving platforms. These datasets provide a record of how optical properties change along a transect or throughout a sampling period.
+In situ radiometry data can be collected using a variety of measurement approaches. The previous SeaBASS file contained radiometric observations collected at a single location. However, some SeaBASS files contain continuous measurements collected across both time and space, such as observations collected from moving platforms. These datasets provide a record of how optical properties change along a transect or throughout a sampling period.
 
-Let's explore a `.sb` file containing radiometric measurements collected using a DALEC (Dynamic Above-water Radiance and Irradiance Collector) instrument:
+Let's explore a SeaBASS file containing radiometric measurements collected using a DALEC (Dynamic Above-water Radiance and Irradiance Collector) instrument:
 
 ```{code-cell} ipython3
 sb_rrs_dalec = sb.sb_read(next(p for p in sb_files if "DALEC" in str(p) and "Rrs" in str(p)))
@@ -240,7 +226,7 @@ Let's look at the metadata:
 sb_rrs_dalec.headers
 ```
 
-From these metadata, we can learn that this particular .sb file contains radiometric measurements collected with a DALEC instrument during the AE2608 cruise starting at 32.18° N, -64.48° W. These measurements were collected on 2026-04-01, beginning at 16:02:10 GMT and ending at 17:13:13 GMT. The dataset was submitted to SeaBASS by Eric Hochberg (ASU BIOS) on 05-20-2026. 
+From these metadata, we can learn that this particular SeaBASS file contains radiometric measurements collected with a DALEC instrument during the AE2608 cruise starting at 32.18° N, -64.48° W. These measurements were collected on 2026-04-01, beginning at 16:02:10 GMT and ending at 17:13:13 GMT. The dataset was submitted to SeaBASS by Eric Hochberg (ASU BIOS) on 05-20-2026. 
 
 Let's plot the 11 Rrs spectra:
 
@@ -291,6 +277,8 @@ plt.tight_layout()
 plt.show()
 ```
 
+# testing out other functions below
+
 ```{code-cell} ipython3
 df = sb.sb_to_coord_df(sb_files)
 df
@@ -300,56 +288,41 @@ df
 sb.read_combine_sb_files(sb_files)
 ```
 
-## X. Investigate data collection locations
+# X. Investigate data collection locations
 
-The `sb_mapper` function reads lat/lon data from the SeaBASS files and creates basic geospatial plots.
-
-```{code-cell} ipython3
-dir(sb)
-```
+The `plot_coords` function reads lat/lon data from the SeaBASS files and creates basic geospatial plots.
 
 ```{code-cell} ipython3
 ?sb.plot_coords
 ```
 
 ```{code-cell} ipython3
-df_rrs_dalec
-```
-
-```{code-cell} ipython3
-sb.plot_coords(df_rrs_dalec,
+sb.plot_coords(df,
             title="Rrs DALEC data",
             isGlobal=False,
             station_col='time')
 ```
 
-# 4. Investigate data collection times
+# X. Investigate data collection times
 
 +++
 
 We can also use the functions provided in `sb_utilities` to examine additional characteristics of the SeaBASS archive.
 
-The `sb.sb_histotime` function extracts date and time information from SeaBASS files and creates histograms comparing the distribution of observations in local time and UTC. This is useful for quickly assessing the timing of data collection across a set of in situ measurements.
+The `sb.compare_gmt_local` function extracts date and time information from SeaBASS files and creates histograms comparing the distribution of observations in local time and UTC. This is useful for quickly assessing the timing of data collection across a set of in situ measurements.
 
 ```{code-cell} ipython3
-:scrolled: true
-
-help(sb.sb_histotime)
+?sb.compare_gmt_local
 ```
 
 TODO: can this function be edited to not spit out every df? And could it ignore the df's that don't have proper time
 
 ```{code-cell} ipython3
----
-collapsed: true
-jupyter:
-  outputs_hidden: true
----
-from sb_utilities.sb_histotime import sb_TZ
+gmt, local, fig = sb.compare_gmt_local(df_rrs_hpro, verbose=False)
+```
 
-TZ_object = sb.sb_TZ(Path("seabass_data"))[0:10]
-
-TZ_object.plt_out.show()
+```{code-cell} ipython3
+gmt, local, fig = sb.compare_gmt_local(df_rrs_dalec, verbose=False)
 ```
 
 You can see from these histrograms that most of the data were collected between hours 15:00-19:00 GMT, or hour 11:00-16:00 local time.
@@ -390,9 +363,7 @@ We are interested in the `find_matchup` function.
 !source {env}; find_matchup --help
 ```
 
-Let's find matching PACE OCI granules to the first .sb file. We will select a maximum time difference between satellite and in situ point of +/- 4 hours and will select to get the ocean color (oc) data product suite. 
-
-TODO: Change this from VIIRS to OCI when tools are updated
+Let's find matching PACE OCI granules to the first .sb file. We will select a maximum time difference between satellite and in situ point of +/- 4 hours and will select to get the ocean color (oc) data product suite.
 
 ```{code-cell} ipython3
 import fd_matchup as find_matchup
@@ -400,37 +371,28 @@ import sb_utilities as sb
 ```
 
 ```{code-cell} ipython3
-import sys
-import fd_matchup
-
-for f in paths:
-    print(f)
-
-    sys.argv = [
-        "fd_matchup.py",
-        "--sat=oci",
-        "--max_time_diff=4",
-        "--data_type=oc",
-        f"--seabass_file={f}",
-    ]
-
-    fd_matchup.main()
+#f = '/home/jovyan/oceandata-notebooks/notebooks/seabass_data/66a5b29268_PVST_PSST_AE2608_RVAE_DALEC_20260401_153744_L2_Rrs_V1.sb'
+f = '/home/jovyan/oceandata-notebooks/notebooks/fb2a6f188f_PVST_PSST_AE2522_RVAE_DALEC_20250927_170227_L2_Rrs_V2.sb.txt'
+f
 ```
 
 ```{code-cell} ipython3
-for f in paths:
-    find_matchup --sat=oci --max_time_diff=4 --data_type=oc --seabass_file=f
+sb_read = sb.sb_read(f)
+df_sb = pd.DataFrame(sb_read.data)
+df_sb
+```
+
+```{code-cell} ipython3
+!source {env}; find_matchup --sat=oci --max_time_diff=4  --data_type=aop --stime="2026-04-01T15:42:21Z" --slat="32.1710" --slon="-64.4860" --get_data='/home/jovyan/oceandata-notebooks/notebooks/' --seabass_file="{f}"
 ```
 
 ```{code-cell} ipython3
 :scrolled: true
 
 for f in paths:
-    !source {env}; find_matchup --sat=viirsn --max_time_diff=4 --data_type=oc --seabass_file="{f}"
-```
-
-```{code-cell} ipython3
-
+    url = f.url
+    print(url)
+    !source {env}; find_matchup --sat=oci --max_time_diff=4 --data_type=aop --seabass_file="{url}"
 ```
 
 ```{code-cell} ipython3
@@ -446,6 +408,38 @@ df = sb.sb_read(
     "seabass_data/66cd7a5e5e_PVST_PSST_AE2609_RVAE_DALEC_20260407_180522_L2_Rrs_V1.sb"
 )
 pd.DataFrame(df.data)
+```
+
+```{code-cell} ipython3
+results = earthaccess.search_data(
+    provider="ob_daac",
+    short_name="PVST_BATS_PLANKTON",  
+    temporal=("2025-05-01", "2025-06-01"),
+)
+
+len(results)
+```
+
+```{code-cell} ipython3
+paths = earthaccess.open(results)
+print(len(paths))
+```
+
+```{code-cell} ipython3
+sb_files = [
+    p for p in paths
+    if ".tgz.sb" not in str(p)
+]
+
+print(len(sb_files))
+print(sb_files[0:20])
+```
+
+```{code-cell} ipython3
+sb_rrs_flowcam = sb.sb_read(next(p for p in sb_files if "Flowcam" in str(p)))
+df_rrs_flowcam = pd.DataFrame(sb_rrs_flowcam.data)
+print("Number of measurements:", len(df_rrs_flowcam))
+df_rrs_flowcam.head()
 ```
 
 ```{code-cell} ipython3
