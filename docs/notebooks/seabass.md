@@ -17,7 +17,7 @@ kernelspec:
 
 **Authors:** Anna Windle (NASA, SSAI), Michael Maniscalco (NASA, SSAI)
 
-Last updated: August 17, 2026
+Last updated: September 14, 2026
 
 <div class="alert alert-success" role="alert">
 
@@ -87,8 +87,8 @@ Now, we'll import the [SeaBASS Utilities python package][seabass_software]. The 
 </div>
 
 ```{code-cell} ipython3
-#!pip install https://seabass.gsfc.nasa.gov/wiki/seabass_tools/sb_utilities-0.0.4.tar.gz
-!pip install /home/jovyan/oceandata-notebooks/notebooks/sb_utilities-0.0.5.tar.gz
+#!pip install "sb_utilities[all] @ https://seabass.gsfc.nasa.gov/wiki/seabass_tools/sb_utilities-0.0.5-py3-none-any.whl"
+!pip install https://seabass.gsfc.nasa.gov/wiki/seabass_tools/sb_utilities-0.0.5-py3-none-any.whl
 ```
 
 ```{code-cell} ipython3
@@ -106,11 +106,6 @@ dir(sb)
 You can also use `help(sb)` to get more info on each function.
 
 ```{code-cell} ipython3
----
-collapsed: true
-jupyter:
-  outputs_hidden: true
----
 help(sb)
 ```
 
@@ -145,7 +140,7 @@ paths = earthaccess.open(results)
 print(len(paths))
 ```
 
-This opens both `.sb` and compressed `.tgz.sb` files. Some of the functions used later in this notebook require only uncompressed `.sb` files, so we'll filter out the compressed `.tgz.sb` files.
+This opens both `.sb` and compressed `.tgz.sb` files, which equates to 78 files. Some of the functions used later in this notebook require only uncompressed `.sb` files, so we'll filter out the compressed `.tgz.sb` files.
 
 ```{code-cell} ipython3
 sb_files = [
@@ -154,7 +149,6 @@ sb_files = [
 ]
 
 print(len(sb_files))
-print(sb_files[0:20])
 ```
 
 We can see from the filenames that some have "HPRO" and "DALEC" in the filename. These are two different instruments that measure in situ radiometry. 
@@ -162,9 +156,10 @@ We can see from the filenames that some have "HPRO" and "DALEC" in the filename.
 Let's open the first file with "Rrs" and "HPRO" in the filename using `sb_read()`:
 
 ```{code-cell} ipython3
-sb_rrs_hpro = sb.sb_read(next(p for p in sb_files if "HPRO" in str(p) and "Rrs" in str(p)))
+sb_rrs_hpro = sb.sb_read(next(p for p in sb_files if "HPRO" in str(p) and "Rrs" in str(p)), no_warn=True)
 df_rrs_hpro = pd.DataFrame(sb_rrs_hpro.data)
-df_rrs_hpro.head
+print("Number of measurements:", len(df_rrs_hpro))
+df_rrs_hpro.head()
 ```
 
 This `.sb` file contains a variety of useful in situ measurements from a single location. Before exploring the data itself, let's examine the metadata that describes how and where the observations were collected.
@@ -214,7 +209,7 @@ In situ radiometry data can be collected using a variety of measurement approach
 Let's explore a SeaBASS file containing radiometric measurements collected using a DALEC (Dynamic Above-water Radiance and Irradiance Collector) instrument:
 
 ```{code-cell} ipython3
-sb_rrs_dalec = sb.sb_read(next(p for p in sb_files if "DALEC" in str(p) and "Rrs" in str(p)))
+sb_rrs_dalec = sb.sb_read(next(p for p in sb_files if "DALEC" in str(p) and "Rrs" in str(p)), no_warn=True)
 df_rrs_dalec = pd.DataFrame(sb_rrs_dalec.data)
 print("Number of measurements:", len(df_rrs_dalec))
 df_rrs_dalec.head()
@@ -228,7 +223,7 @@ sb_rrs_dalec.headers
 
 From these metadata, we can learn that this particular SeaBASS file contains radiometric measurements collected with a DALEC instrument during the AE2608 cruise starting at 32.18° N, -64.48° W. These measurements were collected on 2026-04-01, beginning at 16:02:10 GMT and ending at 17:13:13 GMT. The dataset was submitted to SeaBASS by Eric Hochberg (ASU BIOS) on 05-20-2026. 
 
-Let's plot the 11 Rrs spectra:
+Let's plot the Rrs spectra:
 
 ```{code-cell} ipython3
 rrs_cols = [c for c in df_rrs_dalec.columns if c.startswith("rrs") and not c.endswith("_unc")]
@@ -277,6 +272,25 @@ plt.tight_layout()
 plt.show()
 ```
 
+# 4. Investigate data collection locations
+
+The `plot_coords` function reads lat/lon data from the SeaBASS files and creates basic geospatial plots.
+
+```{code-cell} ipython3
+?sb.plot_coords
+```
+
+```{code-cell} ipython3
+df_rrs_dalec
+```
+
+```{code-cell} ipython3
+sb.plot_coords(df_rrs_dalec,
+            title="Rrs DALEC data",
+            isGlobal=False,
+            station_col='time')
+```
+
 # testing out other functions below
 
 ```{code-cell} ipython3
@@ -286,21 +300,6 @@ df
 
 ```{code-cell} ipython3
 sb.read_combine_sb_files(sb_files)
-```
-
-# X. Investigate data collection locations
-
-The `plot_coords` function reads lat/lon data from the SeaBASS files and creates basic geospatial plots.
-
-```{code-cell} ipython3
-?sb.plot_coords
-```
-
-```{code-cell} ipython3
-sb.plot_coords(df,
-            title="Rrs DALEC data",
-            isGlobal=False,
-            station_col='time')
 ```
 
 # X. Investigate data collection times
