@@ -17,7 +17,7 @@ kernelspec:
 
 **Authors:** Anna Windle (NASA, SSAI), Michael Maniscalco (NASA, SSAI)
 
-Last updated: September 15, 2026
+Last updated: September 28, 2026
 
 <div class="alert alert-success" role="alert">
 
@@ -37,9 +37,9 @@ An [Earthdata Login][edl] account is required to access data from the NASA Earth
 
 ## Summary
 
-This tutorial demonstrates how to acccess in situ oceanographic and atmopsheric data hosted in the NASA SeaWiFS Bio-optical Archive and Storage System ([SeaBASS](https://seabass.gsfc.nasa.gov/)) archive. SeaBASS is maintained by the NASA Ocean Biology Processing Group (OBPG) and serves as a central repository for in situ measurements that support the development, validation, and application of satellite ocean color products. The archive contains apparent and inherent optical properties, phytoplankton pigment concentrations, and a wide range of related oceanographic and atmospheric measurements collected using various instrument packages, primarily from ships, moorings, and autonomous platforms.
+This tutorial demonstrates how to acccess in situ oceanographic and atmopsheric data hosted in the NASA SeaWiFS Bio-optical Archive and Storage System ([SeaBASS](https://seabass.gsfc.nasa.gov/)) archive. SeaBASS is maintained by the NASA Ocean Biology Processing Group (OBPG) and serves as a central repository for in situ measurements that support the development, validation, and application of satellite ocean color products. The archive contains apparent and inherent optical properties, phytoplankton pigment concentrations, particle sizes, and other related oceanographic and atmospheric measurements collected using various instrument packages, primarily from ships, moorings, and autonomous platforms.
 
-SeaBASS was developed to provide a user-friendly, searchable database of high-quality in situ bio-optical observations for the NASA Ocean Color Science Team and the broader scientific community. Data are contributed by NASA-funded researchers, U.S. and international collaborators, and voluntary contributors. All submissions must meet standardized formatting requirements and undergo quality assurance checks before being archived. However, because SeaBASS is a community-contributed repository, users should carefully review the accompanying metadata and quality flags and perform their own quality control before analysis, as some measurements may contain errors or may not be suitable for every application.
+SeaBASS was developed to provide a searchable database of high-quality in situ bio-optical observations for the NASA Ocean Color Science Team and the broader scientific community. Data are contributed by NASA-funded researchers, U.S. and international collaborators, and voluntary contributors. All submissions must meet standardized formatting requirements and undergo quality assurance checks before being archived. **However, because SeaBASS is a community-contributed repository, users should carefully review the accompanying metadata and quality flags and perform their own quality control before analysis, as some measurements may contain errors or may not be suitable for every application.**
 
 ## Learning Objectives
 
@@ -47,7 +47,8 @@ At the end of this notebook you will be able to:
 
 * Use SeaBASS software tools to open and read SeaBASS (`.sb`) files
 * Understand the structure and contents of a SeaBASS (`.sb`) file.
-* Use SeaBASS tools to visualize and analyze in situ measurements.
+* Use SeaBASS tools to open and visualize in situ Rrs measurements.
+* Use SeaBASS tools to open and analyze in situ particle measurements.
 * Conduct in situ–satellite matchups for validation and analysis.
 
 +++
@@ -60,6 +61,7 @@ Begin by importing all of the packages used in this notebook. If you followed th
 
 ```{code-cell} ipython3
 import os
+from importlib.metadata import version
 from pathlib import Path
 
 import earthaccess
@@ -79,17 +81,7 @@ auth = earthaccess.login()
 
 ## 2. Import SeaBASS software tools
 
-Now, we'll import the [SeaBASS Utilities python package][seabass_software]. The `sb_utilities` package is a collection of Python functions developed to assist with SeaBASS data processing, file manipulation, and mapping tasks, originally developed at NASA Goddard Space Flight Center (GSFC). We will use a `pip install` to install the Python package. You will need to resart the kernel after you run this, but you don't need to `!pip install` again.
-
-[seabass_software]: https://seabass.gsfc.nasa.gov/wiki/seabass_tools#SeaBASS%20Utilities%20python%20package
-
-+++
-
-<div class="alert alert-warning" role="alert">
-
-**Note:** If you encounter an installation error, the package version in the URL may no longer be available. Check the [SeaBASS website](https://seabass.gsfc.nasa.gov/wiki/seabass_tools#SeaBASS%20Utilities%20python%20package) for the latest release, then update the version number in the URL accordingly.
-
-</div>
+Now, we'll import the SeaBASS Utilities python package. The `sb_utilities` package is a collection of Python functions developed to assist with SeaBASS data processing, file manipulation, and mapping tasks, originally developed at NASA Goddard Space Flight Center (GSFC). You can find instructions on installing this package on the [SeaBASS website](https://seabass.gsfc.nasa.gov/wiki/seabass_tools#SeaBASS%20Utilities%20python%20package).
 
 ```{code-cell} ipython3
 ---
@@ -97,24 +89,36 @@ collapsed: true
 jupyter:
   outputs_hidden: true
 ---
-!pip install "sb_utilities[all] @ https://oceandata.sci.gsfc.nasa.gov/fileshare/oceanpy/sb_utilities/sb_utilities-0.0.6-py3-none-any.whl"
+#%pip install "sb_utilities[all] @ https://oceandata.sci.gsfc.nasa.gov/fileshare/oceanpy/sb_utilities/sb_utilities-0.0.6-py3-none-any.whl"
+
+%pip install --extra-index-url https://oceandata.sci.gsfc.nasa.gov/fileshare/oceanpy/ "seabass-utils[all]" 
 ```
 
 ```{code-cell} ipython3
-import sb_utilities as sb
-from sb_utilities import fd_matchup as fd
-from sb_utilities import mk_matchup as mk
+import seabass_utils as sb
+from seabass_utils import fd_matchup as fd
+from seabass_utils import mk_matchup as mk
 ```
+
+Let's check the version of `sb_utilities`:
+
+```{code-cell} ipython3
+print(version("sb-utilities"))
+```
+
+We recommend updating to the latest release available on the [SeaBASS website](https://seabass.gsfc.nasa.gov/wiki/seabass_tools#SeaBASS%20Utilities%20python%20package). At the time of this tutorial, the most recent version is 0.0.6.
+
++++
 
 # 3. Explore SeaBASS functions 
 
-Let's take a look at all the functions that are in the `sb_utilities` Python library.
+Let's take a look at all the functions that are in the `sb_utilities` package.
 
 ```{code-cell} ipython3
 dir(sb)
 ```
 
-You can see there are a lot of tools that can be used. For this tutorial, we will be focusing on `sb_read()`. You can view the docstring of a particular function by running:
+There are many tools available in the `sb_utilities` package. We will use `sb_read()` frequently throughout this tutorial. You can view the documentation (docstring) for a specific function by running:
 
 ```{code-cell} ipython3
 ?sb.sb_read
@@ -165,7 +169,7 @@ df_rrs_hpro = pd.DataFrame(sb_rrs_hpro.data)
 df_rrs_hpro.head()
 ```
 
-This `.sb` file contains a variety of useful in situ measurements collected at a single location. It includes measurements of remote sensing reflectance (rrs), upwelling radiance (lu), downwelling irradiance (es), and the diffuse coefficient of downwelling irradiance (kd), along with associated uncertainities. These measurements can all be collected using the HyperPro instrument.
+This `.sb` file contains in situ measurements collected at a single location. It includes measurements of remote sensing reflectance (rrs), upwelling radiance (lu), downwelling irradiance (es), and the diffuse coefficient of downwelling irradiance (kd), along with associated uncertainities. These measurements were all collected using the HyperPro instrument.
 
 Let's examine the metadata that describes how and where the observations were collected:
 
@@ -181,7 +185,7 @@ sb_rrs_hpro.headers
 sb_rrs_hpro.variables
 ```
 
-From these metadata, we can learn that this particular SeaBASS file contains radiometric measurements collected with a Sea-Bird Scientific HyperPro II profiler during the AE2611 cruise at 32.1875° N, 64.5083° W. The measurements were collected on 2026-04-26, beginning at 17:09:41 GMT and ending at 17:13:13 GMT. The dataset was submitted to SeaBASS by Eric Hochberg (ASU BIOS) on 2026-06-17.
+From these metadata, we learn that this particular SeaBASS file contains radiometric measurements collected with a Sea-Bird Scientific HyperPro II profiler during the AE2611 cruise at 32.1875° N, 64.5083° W. The measurements were collected on 2026-04-26, beginning at 17:09:41 GMT and ending at 17:13:13 GMT. The dataset was submitted to SeaBASS by Eric Hochberg (ASU BIOS) on 2026-06-17.
 
 +++
 
@@ -209,7 +213,7 @@ plt.tight_layout()
 plt.show()
 ```
 
-TODO: Figure out why the fonts are so large?
+TODO: Figure out why I have to run plt.rcdefaults() again after running this to make the plot look normal?
 
 +++
 
@@ -234,7 +238,7 @@ Let's take a look at the metadata:
 sb_rrs_dalec.headers
 ```
 
-From these metadata, we can learn that this particular SeaBASS file contains radiometric measurements collected with a DALEC instrument during the AE2608 cruise starting at 32.18° N, -64.48° W. These measurements were collected on 2026-04-01, beginning at 16:02:10 GMT and ending at 17:13:13 GMT. The dataset was submitted to SeaBASS by Eric Hochberg (ASU BIOS) on 05-20-2026. 
+From these metadata, we learn that this particular SeaBASS file contains radiometric measurements collected with a DALEC instrument during the AE2608 cruise starting at 32.18° N, -64.48° W. These measurements were collected on 2026-04-01, beginning at 16:02:10 GMT and ending at 17:13:13 GMT. The dataset was submitted to SeaBASS by Eric Hochberg (ASU BIOS) on 05-20-2026. 
 
 Let's plot the Rrs spectra and calculated uncertainity that was collected over time:
 
@@ -272,15 +276,14 @@ plt.show()
 
 # 4. Investigate data collection locations
 
-If you want to take a look at where the in situ measurements were collected on a map, you can explore the `plot_coords` function. This funciton reads lat/lon data from the SeaBASS files and creates basic geospatial plots.
+If you want to take a look at where the in situ measurements were collected on a map, you can explore the `plot_coords` function. This function reads lat/lon data from the SeaBASS files and creates basic geospatial plots.
 
 ```{code-cell} ipython3
 ?sb.plot_coords
 ```
 
 ```{code-cell} ipython3
-sb.plot_coords(df_rrs_dalec, title="DALEC data", 
-               isGlobal=True, station_col="time")
+sb.plot_coords(df_rrs_dalec, title="DALEC data", isGlobal=True, station_col="time")
 ```
 
 # 5. Investigate data collection times
@@ -301,9 +304,9 @@ You can see from these histrograms that all of the data were collected between h
 
 +++
 
-# 6. Open in situ phytoplankton data 
+# 6. Open in situ phytoplankton pigment and particle data 
 
-There are lots of different types of in situ data archived in SeaBASS. Let's open up some files that contain in situ phytoplankton measurements. The `PVST_CALCOFI` is data collected from the PACE Validation Science Team collaborating with the California Cooperative Oceanic Fisheries Investigations (CalCOFI) Program. 
+There are lots of different types of in situ data archived in SeaBASS. Let's open up some files that contain in situ phytoplankton pigment and particle measurements. The `PVST_CALCOFI` is data collected from the PACE Validation Science Team collaborating with the California Cooperative Oceanic Fisheries Investigations (CalCOFI) Program. 
 
 Let's search for 'HPLC' and 'IFCB' in the granule names. HPLC stands for High Performance Liquid Chromotography and provides pigment concentrations from collected samples, which can be used to infer phytoplankton groups and composition. The Imaging Flow CytoBot (IFCB) uses flow imaging microscopy to capture images of microscopic particles, including phytoplankton, which can then be used to characterize and quantify phytoplankton communities.
 
@@ -341,7 +344,9 @@ Let's rearrange some of the columns in this DataFrame to make it more readable:
 
 ```{code-cell} ipython3
 df_hplc["date"] = pd.to_datetime(df_hplc[["year", "month", "day"]])
-df_hplc["datetime"] = pd.to_datetime(df_hplc["date"].dt.strftime("%Y-%m-%d") + " " + df_hplc["time"].astype(str))
+df_hplc["datetime"] = pd.to_datetime(
+    df_hplc["date"].dt.strftime("%Y-%m-%d") + " " + df_hplc["time"].astype(str)
+)
 
 front_columns = [
     "datetime",
@@ -364,7 +369,7 @@ df_hplc = df_hplc[
 df_hplc.head()
 ```
 
-This `.sb` file shows 33 measurements collected at different times and locations, with each measurement containing concentrations of phyoplankton pigments. Let's take a look at the metadata:
+This `.sb` file contains 33 measurements collected at different times and locations, with each measurement containing concentrations of phyoplankton pigments. Let's take a look at the metadata:
 
 ```{code-cell} ipython3
 sb_hplc.headers
@@ -373,7 +378,9 @@ sb_hplc.headers
 This HPLC data was collected during the 2504SH cruise that took place from 2025-03-20 to 2025-04-18. The dataset was submitted to SeaBASS by Clarissa Anderson (UCSD-SIO) on 2025-09-18. Let's take a quick look at a map of the sampling stations:
 
 ```{code-cell} ipython3
-sb.plot_coords(df_hplc, title="CalCOFI HPLC data", isGlobal=False, station_col="station")
+sb.plot_coords(
+    df_hplc, title="CalCOFI HPLC data", isGlobal=False, station_col="station"
+)
 ```
 
 Now, let's plot concentrations of a select group of pigments from the first sample:
@@ -451,29 +458,15 @@ plt.show()
 
 # 7. Find satellite matchups to SeaBASS file
 
-The Ocean Color Science Software (OCSSW) includes utilities for identifying satellite matchups for in situ observations provided in a SeaBASS (`.sb`) file. The find_matchup utility searches the NASA Common Metadata Repository (CMR) for satellite granules that correspond to a specified OB.DAAC satellite/instrument, latitude, longitude, and time or time range.
+The `fd.search_matchup_df` function searches the NASA Common Metadata Repository (CMR) for satellite granules that correspond to a specified OB.DAAC satellite/instrument, latitude, longitude, and time or time range.
 
-Let's take a look at the OCSSW `find_matchup` function and explore its available options using the help documentation:
-
-```{code-cell} ipython3
-ocsswroot = os.environ.setdefault("OCSSWROOT", "/tmp/ocssw")
-env = Path(ocsswroot, "OCSSW_bash.env")
-env.exists()
-```
-
-Let's find matching PACE OCI granules to the HPLC data we opened above. We will select a maximum time difference between satellite and in situ point of +/- 4 hours and will select to get the apparent optical properties (aop) data product suite.
-
-```{code-cell} ipython3
-df_hplc.head()
-```
-
-```{code-cell} ipython3
-len(df_hplc)
-```
+Let's explore its available options using the help documentation:
 
 ```{code-cell} ipython3
 ?fd.search_matchup_df
 ```
+
+Let's find matching PACE OCI granules to the HPLC data we opened above. We will select a maximum time difference between satellite and in situ data of +/- 4 hours and select the apparent optical properties (aop) data product suite.
 
 ```{code-cell} ipython3
 fd_results = fd.search_matchup_df(
@@ -482,14 +475,15 @@ fd_results = fd.search_matchup_df(
     data_type="aop",
     max_time_diff=3,
     source_col="hplc_gsfc_id",
-    verbose=False
+    verbose=False,
 )
 len(fd_results)
-```
-
-```{code-cell} ipython3
 fd_results.head()
 ```
+
+`fd_results` shows the matching PACE OCI L2 AOP granule for each in situ HPLC ID. Note that some HPLC IDs have more than one matching results due to overlapping granules.
+
+Now, let's take a look at `mk.run_matchup()`. This function applies the [Bailey & Werdell (2006)](10.1016/j.rse.2006.01.015) matchup criteria, downloads the matching PACE OCI granules to a local directory, and extracts various PACE OCI L2 apparent optical property (AOP) variables at the in situ latitude and longitude.
 
 ```{code-cell} ipython3
 ?mk.run_matchup
@@ -501,13 +495,48 @@ os.makedirs("matchup_results", exist_ok=True)
 mk_results = mk.run_matchup(
     dataframe=fd_results,
     dir_sat_files="matchup_results",
-    add_failed_matchups=True,
-    add_qc_columns=True
+    add_failed_matchups=False,
+    add_qc_columns=False,
 )
 ```
 
 ```{code-cell} ipython3
-mk_results[0]["df"]
+df_mk_results = mk_results[0]["df"]
+df_mk_results
+```
+
+Looks like only two in situ HPLC measurements had matching PACE OCI L2 AOP data that passed the matchup criteria! 
+
+Let's merge this with the `fd_results` DataFrame:
+
+```{code-cell} ipython3
+fd_results = fd_results.drop(columns=["lat", "lon", "datetime"], errors="ignore")
+
+df_mk_fd = pd.merge(
+    fd_results,
+    df_mk_results,
+    on=["hplc_gsfc_id", "download_link", "sat_granule"],
+    how="left",
+)
+
+df_mk_fd = df_mk_fd.dropna()
+
+df_mk_fd.head()
+```
+
+NOTE: `mk.run_matchup()` is being modified to output user selected satellite variables
+
++++
+
+Let's merge this dataset with the original HPLC DataFrame. Now we have one DataFrame with all of the in situ HPLC pigment concentratoins and PACE OCI AOP variables. Perfect for algorithm evaluation and validation!
+
+```{code-cell} ipython3
+df_mk_fd = df_mk_fd.merge(
+    df_hplc,
+    on="hplc_gsfc_id",
+    how="left"
+)
+df_mk_fd
 ```
 
 <div class="alert alert-info" role="alert">
