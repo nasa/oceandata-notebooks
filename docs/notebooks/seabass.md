@@ -17,7 +17,7 @@ kernelspec:
 
 **Authors:** Anna Windle (NASA, SSAI), Michael Maniscalco (NASA, SSAI)
 
-Last updated: September 28, 2026
+Last updated: November 23, 2026
 
 <div class="alert alert-success" role="alert">
 
@@ -33,6 +33,7 @@ An [Earthdata Login][edl] account is required to access data from the NASA Earth
 
 </div>
 
+[oci-data-access]: /notebooks/oci/oci_data_access
 [edl]: https://urs.earthdata.nasa.gov/
 
 ## Summary
@@ -53,7 +54,7 @@ At the end of this notebook you will be able to:
 
 +++
 
-## 1. Setup
+# 1. Setup
 
 +++
 
@@ -69,7 +70,6 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-plt.rcdefaults()
 pd.set_option("display.max_columns", None)
 ```
 
@@ -79,20 +79,9 @@ Set your Earthdata Login credentials. You can add persist=True to save your cred
 auth = earthaccess.login()
 ```
 
-## 2. Import SeaBASS software tools
+# 2. Import SeaBASS software tools
 
-Now, we'll import the SeaBASS Utilities python package. The `sb_utilities` package is a collection of Python functions developed to assist with SeaBASS data processing, file manipulation, and mapping tasks, originally developed at NASA Goddard Space Flight Center (GSFC). You can find instructions on installing this package on the [SeaBASS website](https://seabass.gsfc.nasa.gov/wiki/seabass_tools#SeaBASS%20Utilities%20python%20package).
-
-```{code-cell} ipython3
----
-collapsed: true
-jupyter:
-  outputs_hidden: true
----
-#%pip install "sb_utilities[all] @ https://oceandata.sci.gsfc.nasa.gov/fileshare/oceanpy/sb_utilities/sb_utilities-0.0.6-py3-none-any.whl"
-
-%pip install --extra-index-url https://oceandata.sci.gsfc.nasa.gov/fileshare/oceanpy/ "seabass-utils[all]" 
-```
+Now, we'll import the SeaBASS Utilities python package. The `seabass_utilities` package is a collection of Python functions developed to assist with SeaBASS data processing, file manipulation, and mapping tasks, originally developed at NASA Goddard Space Flight Center (GSFC). If you are using the Ocean Biology Docker image on a cloud platform such as StratusGeo or the NASA Research Platform, the `seabass-utils` Python library has been installed. Alternatively, you can find instructions on installing this package on the [SeaBASS website](https://seabass.gsfc.nasa.gov/wiki/seabass_tools#SeaBASS%20Utilities%20python%20package).
 
 ```{code-cell} ipython3
 import seabass_utils as sb
@@ -103,14 +92,10 @@ from seabass_utils import mk_matchup as mk
 Let's check the version of `sb_utilities`:
 
 ```{code-cell} ipython3
-print(version("sb-utilities"))
+print(version("seabass-utils"))
 ```
 
 We recommend updating to the latest release available on the [SeaBASS website](https://seabass.gsfc.nasa.gov/wiki/seabass_tools#SeaBASS%20Utilities%20python%20package). At the time of this tutorial, the most recent version is 0.0.6.
-
-+++
-
-# 3. Explore SeaBASS functions 
 
 Let's take a look at all the functions that are in the `sb_utilities` package.
 
@@ -118,13 +103,13 @@ Let's take a look at all the functions that are in the `sb_utilities` package.
 dir(sb)
 ```
 
-There are many tools available in the `sb_utilities` package. We will use `sb_read()` frequently throughout this tutorial. You can view the documentation (docstring) for a specific function by running:
+We will use `sb_read()` frequently throughout this tutorial. You can view the documentation (docstring) for a specific function by running:
 
 ```{code-cell} ipython3
 ?sb.sb_read
 ```
 
-## 3. Access SeaBASS data
+# 3. Access SeaBASS data
 
 +++
 
@@ -153,11 +138,10 @@ This opens both `.sb` and compressed `.tgz.sb` files, which equates to 78 files.
 
 ```{code-cell} ipython3
 sb_files = [p for p in paths if ".tgz.sb" not in str(p)]
-
 print(len(sb_files))
 ```
 
-If you print the filenames, you'll see that some have "HPRO" and "DALEC" in the filename. These are two different instruments that measure in situ radiometry. 
+If you print the filenames, you'll see that some have "HPRO" and "DALEC" in the filename. These are two different instruments that measure in situ ocean color radiometry. 
 
 Let's open the first file with "Rrs" and "HPRO" in the filename using `sb_read()`:
 
@@ -212,10 +196,6 @@ ax.grid(True, alpha=0.3)
 plt.tight_layout()
 plt.show()
 ```
-
-TODO: Figure out why I have to run plt.rcdefaults() again after running this to make the plot look normal?
-
-+++
 
 In situ radiometry data can be collected using a variety of measurement approaches. The previous SeaBASS file contained radiometric observations collected at a single location. However, some SeaBASS files contain continuous measurements collected across both time and space, such as observations collected from moving platforms. These datasets provide a record of how optical properties change along a transect or throughout a sampling period.
 
@@ -531,11 +511,7 @@ NOTE: `mk.run_matchup()` is being modified to output user selected satellite var
 Let's merge this dataset with the original HPLC DataFrame. Now we have one DataFrame with all of the in situ HPLC pigment concentratoins and PACE OCI AOP variables. Perfect for algorithm evaluation and validation!
 
 ```{code-cell} ipython3
-df_mk_fd = df_mk_fd.merge(
-    df_hplc,
-    on="hplc_gsfc_id",
-    how="left"
-)
+df_mk_fd = df_mk_fd.merge(df_hplc, on="hplc_gsfc_id", how="left")
 df_mk_fd
 ```
 
