@@ -411,13 +411,13 @@ Use the `l2_flags` variable with `cf_xarray`. The expression `(dataset["l2_flags
 <details>
 <summary>3. Why average multiple PACE bands when calculating NDVI instead of using just one red and one NIR band?</summary>
 
-PACE's bands are narrow (5 nm), so using just one would miss information from surrounding wavelengths. Averaging several bands simulates a multispectral sensor's broader bandwidth (like MODIS), making the NDVI more comparable to legacy datasets and incorporating more relevant information.
+PACE's bands are narrow (5 nm), so using just one would exclude information from surrounding wavelengths. Although the single wavelength method is acceptable as well, averaging several bands together simulates a multispectral sensor's broader bandwidth (like MODIS), making the calculated NDVI more comparable to legacy datasets and incorporating more relevant information.
 </details>
 
 <details>
 <summary>4. What's the key difference between multispectral VIs (like NDVI) and hyperspectral-enabled VIs (like CIRE)?</summary>
 
-Multispectral VIs use wide bands to capture general spectral features (e.g., "greenness"). Hyperspectral-enabled VIs use narrow bands to target minute spectral fluctuations, revealing detailed features like specific pigment concentrations. For hyperspectral VIs, you <i>don't</i> want to average bands because you'd dilute the signal.
+Multispectral VIs use wide bands to capture general spectral features (e.g., "greenness"). Hyperspectral-enabled VIs use narrow bands to target minute spectral fluctuations, revealing detailed features like relative pigment content. For hyperspectral VIs, you <i>don't</i> want to average bands because you'd dilute the signal.
 </details>
 
 <details>
