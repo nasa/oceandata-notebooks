@@ -512,7 +512,7 @@ Aerosol absorption (SSA) and microphysical properties (size, refractive index) h
 </details>
 
 <details>
-<summary>5. HARP2 measures 90 angles across 4 bands (360 total measurements), but the average N<sub>ref</sub> is only 57 and N<sub>dolp</sub> is 41. Why?</summary>
+<summary>5. HARP2 measures 90 angles across 4 bands (360 total measurements), but the average N<sub>ref</sub> is only 64 and N<sub>dolp</sub> is 49. Why?</summary>
 
 The FastMAPOL algorithm adaptively screens measurements during retrieval. If a measurement doesn't fit the forward model well (due to clouds, calibration issues, or model assumptions), it's removed. The adaptive data masks (`mask_ref` and `mask_dolp`) show which angles were excluded for each pixel.
 </details>
