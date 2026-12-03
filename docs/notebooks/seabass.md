@@ -17,7 +17,7 @@ kernelspec:
 
 **Authors:** Anna Windle (NASA, SSAI), Michael Maniscalco (NASA, SSAI)
 
-Last updated: November 23, 2026
+Last updated: Decemebr 3, 2026
 
 <div class="alert alert-success" role="alert">
 
@@ -73,7 +73,7 @@ import pandas as pd
 pd.set_option("display.max_columns", None)
 ```
 
-Set your Earthdata Login credentials. You can add persist=True to save your credentials in a .netrc file, allowing you to authenticate automatically in the future sessions without re-entering your Earthdata credentials.
+Set your Earthdata Login credentials. You can add `persist=True` to save your credentials in a .netrc file, allowing you to authenticate automatically in the future sessions without re-entering your Earthdata credentials.
 
 ```{code-cell} ipython3
 auth = earthaccess.login()
@@ -147,7 +147,7 @@ Let's open the first file with "Rrs" and "HPRO" in the filename using `sb_read()
 
 ```{code-cell} ipython3
 sb_rrs_hpro = sb.sb_read(
-    next(p for p in sb_files if "HPRO" in str(p) and "Rrs" in str(p)), no_warn=True
+    next(p for p in sb_files if "Rrs" in str(p) and "HPRO" in str(p)), no_warn=True
 )
 df_rrs_hpro = pd.DataFrame(sb_rrs_hpro.data)
 df_rrs_hpro.head()
@@ -266,6 +266,14 @@ If you want to take a look at where the in situ measurements were collected on a
 sb.plot_coords(df_rrs_dalec, title="DALEC data", isGlobal=True, station_col="time")
 ```
 
+```{code-cell} ipython3
+sb.plot_coords(df_rrs_dalec, title="DALEC data", station_col="time")
+```
+
+TODO: Figure out why isGlobal=False doesn't work.
+
++++
+
 # 5. Investigate data collection times
 
 +++
@@ -280,7 +288,7 @@ The `sb.compare_gmt_local` function extracts date and time information from SeaB
 gmt, local, fig = sb.compare_gmt_local(df_rrs_dalec, verbose=False)
 ```
 
-You can see from these histrograms that all of the data were collected between hours 15:00-16:00 GMT, or hour 12:00-13:00 local time.
+You can see from these histrograms that all data were collected between hours 15:00-16:00 GMT, or hour 12:00-13:00 local time.
 
 +++
 
@@ -320,7 +328,7 @@ print("Number of measurements:", len(df_hplc))
 df_hplc.head()
 ```
 
-Let's rearrange some of the columns in this DataFrame to make it more readable:
+We can rearrange some of the columns in this DataFrame to make it more readable:
 
 ```{code-cell} ipython3
 df_hplc["date"] = pd.to_datetime(df_hplc[["year", "month", "day"]])
@@ -355,13 +363,17 @@ This `.sb` file contains 33 measurements collected at different times and locati
 sb_hplc.headers
 ```
 
-This HPLC data was collected during the 2504SH cruise that took place from 2025-03-20 to 2025-04-18. The dataset was submitted to SeaBASS by Clarissa Anderson (UCSD-SIO) on 2025-09-18. Let's take a quick look at a map of the sampling stations:
+This data was collected during the 2504SH cruise that took place from 2025-03-20 to 2025-04-18. The data was run at the NASA GSFC HPLC Lab by Crystal Thomas and was submitted to SeaBASS by Clarissa Anderson/Rasmus Swalethorp (UCSD-SIO) on 2025-09-18. Let's take a quick look at a map of the sampling stations:
 
 ```{code-cell} ipython3
 sb.plot_coords(
     df_hplc, title="CalCOFI HPLC data", isGlobal=False, station_col="station"
 )
 ```
+
+TODO: figure out why this doesn't plot. it used to
+
++++
 
 Now, let's plot concentrations of a select group of pigments from the first sample:
 
@@ -402,13 +414,15 @@ df_ifcb.head()
 sb_ifcb.headers
 ```
 
-This is a much larger dataset, containing 2,197 records with information about individual particles identified in images taken by the IFCB from a 5 mL volume water sample. This data was collected on the 2504SH cruise on 2025-03-20 at 32.86, -117.37 and submitted to SeaBASS by Clarissa Anderson (UCSD-SIO) on 2025-10-14. 
+This is a much larger dataset, containing 2,197 records with information about individual particles identified in images taken by the IFCB from a 5 mL volume water sample. This data was collected on the 2504SH cruise on 2025-03-20 at 32.86, -117.37 and submitted to SeaBASS by Clarissa Anderson/Andrew_Allen (UCSD-SIO) on 2025-10-14. 
 
 
 Let's examine both the particle categories and particle size distribution from the equivalent spherical diameter measurement.
 
 ```{code-cell} ipython3
-fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10, 5))
+from matplotlib.ticker import LogLocator, LogFormatterMathtext
+
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(8, 4))
 
 categories = df_ifcb["scientificname_automated"].dropna()
 
@@ -429,7 +443,14 @@ bin_centers = (edges[:-1] + edges[1:]) / 2
 ax2.plot(bin_centers, counts, marker="o")
 
 ax2.set_xscale("log")
-ax2.set_xlabel("Equivalent Spherical Diameter (µm) (log scale)")
+ticks = np.logspace(
+    np.floor(np.log10(esd.min())),
+    np.ceil(np.log10(esd.max())),
+    5)
+
+ax2.set_xticks(ticks)
+ax2.xaxis.set_major_formatter(LogFormatterMathtext())
+ax2.set_xlabel("Equivalent Spherical Diameter (µm)")
 ax2.set_ylabel("Number of particles")
 
 plt.tight_layout()
@@ -453,17 +474,17 @@ fd_results = fd.search_matchup_df(
     df=df_hplc,
     sat="oci",
     data_type="aop",
-    max_time_diff=3,
+    max_time_diff=4,
     source_col="hplc_gsfc_id",
     verbose=False,
 )
-len(fd_results)
+print(len(fd_results))
 fd_results.head()
 ```
 
 `fd_results` shows the matching PACE OCI L2 AOP granule for each in situ HPLC ID. Note that some HPLC IDs have more than one matching results due to overlapping granules.
 
-Now, let's take a look at `mk.run_matchup()`. This function applies the [Bailey & Werdell (2006)](10.1016/j.rse.2006.01.015) matchup criteria, downloads the matching PACE OCI granules to a local directory, and extracts various PACE OCI L2 apparent optical property (AOP) variables at the in situ latitude and longitude.
+Now, let's take a look at `mk.run_matchup()`. This function applies the [Bailey & Werdell (2006)](10.1016/j.rse.2006.01.015) matchup criteria, downloads the matching PACE OCI granules to a local directory, and extracts various PACE OCI L2 AOP variables at the in situ latitude and longitude.
 
 ```{code-cell} ipython3
 ?mk.run_matchup
@@ -480,12 +501,14 @@ mk_results = mk.run_matchup(
 )
 ```
 
+TODO: this takes a very long time. Any way to make this faster? Mike, didn't you say you were working on modifying `mk.run_matchup()` to output user selected satellite variables?
+
 ```{code-cell} ipython3
 df_mk_results = mk_results[0]["df"]
 df_mk_results
 ```
 
-Looks like only two in situ HPLC measurements had matching PACE OCI L2 AOP data that passed the matchup criteria! 
+Looks like only one in situ HPLC measurements had a corresponding PACE OCI L2 AOP observation that met the matchup criteria! 
 
 Let's merge this with the `fd_results` DataFrame:
 
@@ -500,15 +523,10 @@ df_mk_fd = pd.merge(
 )
 
 df_mk_fd = df_mk_fd.dropna()
-
 df_mk_fd.head()
 ```
 
-NOTE: `mk.run_matchup()` is being modified to output user selected satellite variables
-
-+++
-
-Let's merge this dataset with the original HPLC DataFrame. Now we have one DataFrame with all of the in situ HPLC pigment concentratoins and PACE OCI AOP variables. Perfect for algorithm evaluation and validation!
+And now we can merge this dataset with the original HPLC DataFrame. Now we have one DataFrame with all of the in situ HPLC pigment concentratoins and PACE OCI AOP variables. Perfect for algorithm evaluation and validation!
 
 ```{code-cell} ipython3
 df_mk_fd = df_mk_fd.merge(df_hplc, on="hplc_gsfc_id", how="left")
@@ -517,6 +535,6 @@ df_mk_fd
 
 <div class="alert alert-info" role="alert">
 
-You have completed the notebook on Exploring SeaBASS Tools!
+You have completed the notebook on Exploring SeaBASS Tools! We suggest reviewing the [PACE-PAX](https://nasa.github.io/oceandata-notebooks/notebooks/pace_pax.html) tutorial. 
 
 </div>
