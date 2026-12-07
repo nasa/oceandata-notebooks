@@ -322,11 +322,11 @@ These events show contrasting signals in both SSA and FVF, indicating they are l
 Aerosol absorption and microphysics have larger uncertainties when aerosol loading is low. To ensure we're using the highest quality retrievals, we can remove low AOD cases when necessary. With these cases removed, the properties of our two of high AOD events can be seen more clearly. Let's filter SSA and FVF pixels to keep only those with AOD(550) above 0.1, where retrievals have lower uncertainty.
 
 ```{code-cell} ipython3
-aod_min = 0.1
+aot_min = 0.1
 
-filtered_ssa = dataset["ssa"].sel(wavelength=wavelength, method="nearest").where(dataset["aot"].sel(wavelength=550, method="nearest") >= aod_min)
+filtered_ssa = dataset["ssa"].sel(wavelength=wavelength, method="nearest").where(dataset["aot"].sel(wavelength=550, method="nearest") >= aot_min)
 
-filtered_fvf = dataset["fvf"].where(dataset["aot"].sel(wavelength=550, method="nearest") >= aod_min)
+filtered_fvf = dataset["fvf"].where(dataset["aot"].sel(wavelength=550, method="nearest") >= aot_min)
 ```
 
 ```{code-cell} ipython3
@@ -335,7 +335,7 @@ plot_l2_product(
     dataset["latitude"],
     filtered_ssa,
     plot_range=[-125, -95, 15, 36],
-    label=f"Filtered SSA: {wavelength:.1f} nm, (AOD 550>{aod_min})",
+    label=f"Filtered SSA: {wavelength:.1f} nm, (AOD 550>{aot_min})",
     vmin=0.7, vmax=1.0,
     ellipses=ellipses,
     cmap="jet",
@@ -346,7 +346,7 @@ plot_l2_product(
     dataset["latitude"],
     filtered_fvf,
     plot_range=[-125, -95, 15, 36],
-    label=f"Filtered FVF: {wavelength:.1f} nm, (AOD 550>{aod_min})",
+    label=f"Filtered FVF: {wavelength:.1f} nm, (AOD 550>{aot_min})",
     vmin=0, vmax=1.0,
     ellipses=ellipses,
     cmap="jet",
