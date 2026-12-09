@@ -19,6 +19,7 @@ notebooks = [
   "datashader>=0.17.0",
   "earthaccess>=0.18.0",
   "geoviews>=1.12.0",
+  "geopandas>=1.1.4", # seabass-utils[all]
   "gpig @ git+https://github.com/max-danenhower/pace-rrs-inversions-pigments.git",
   "harmony-py>=1.3.4",
   "h5netcdf>=1.3.0",
@@ -39,6 +40,7 @@ notebooks = [
   "sdp[ray] @ git+https://github.com/max-danenhower/rrs-SDP-pigments.git ; sys_platform == 'linux'",
   "scipy>=1.13.1",
   "seaborn>=0.13.2",
+  "timezonefinder>=9.2.0", # seabass-utils[all]
   "tqdm>=4.66.5",
   "xarray>=2026.04.0",
 ]

@@ -317,79 +317,29 @@ The Level-3M data products come binned and gridded on a global projection at mul
 
 ```{code-cell} ipython3
 dataset = xr.open_dataset(paths[0])
-dataset_coarse = dataset.coarsen(lon=6, lat=6, boundary="trim").mean()
-dataset_coarse = dataset_coarse.drop_vars("palette")
+array = dataset.drop_vars("palette").to_array("Product")
+array.attrs["long_name"] = "Vegetation Index"
+panel = array.hvplot(
+    x="lon",
+    y="lat",
+    cmap="magma",
+    aspect=2,
+    title="July 2024 Monthly Average",
+    widget_location="top",
+    rasterize=True,
+)
+panel
 ```
 
+The `panel` will compute each visualization on-the-fly when run in a notebook attached to a kernel process, but does not display on a static website. For the next cell, however, the output displays nicely on a website due to two customizations. First, `panel.embed()` caches the view of each variable as data. Second, we have already set `rasterize=True` to reduce the volume of that data.
+
 ```{code-cell} ipython3
-variables = list(dataset_coarse.data_vars)
-
-fig = go.Figure()
-
-for i, var in enumerate(variables):
-    da = dataset_coarse[var]
-
-    fig.add_trace(
-        go.Heatmap(
-            z=da.values,
-            x=da.lon.values,
-            y=da.lat.values,
-            colorscale="Magma",
-            colorbar=dict(title=var),
-            visible=(i == 0),
-            name=var,
-            hovertemplate=(
-                "Lon: %{x}<br>" "Lat: %{y}<br>" "Value: %{z}<extra></extra>"
-            ),
-        )
-    )
-
-buttons = []
-
-for i, var in enumerate(variables):
-    visibility = [j == i for j in range(len(variables))]
-
-    buttons.append(
-        dict(
-            label=var,
-            method="update",
-            args=[
-                {"visible": visibility},
-                {
-                    "title": {
-                        "text": f"July 2024 Monthly Average: {variables[i]}",
-                        "x": 0,
-                        "xanchor": "left",
-                    }
-                },
-            ],
-        )
-    )
-
-fig.update_layout(
-    title={"text": "July 2024 Monthly Average: ndvi", "x": 0, "xanchor": "left"},
-    width=700,
-    height=400,
-    updatemenus=[
-        dict(
-            buttons=buttons,
-            direction="down",
-            x=1.18,
-            xanchor="left",
-            y=0.5,
-            yanchor="middle",
-        )
-    ],
-    xaxis_title="Longitude",
-    yaxis_title="Latitude",
-)
-
-fig.show()
+panel.embed()
 ```
 
 <div class="alert alert-info" role="alert">
 
-You have completed the notebook introducing terrestrial data products from OCI. We suggest looking at the notebook on "PACE-OCI Part I" under Visualizations for tips on making beautiful PACE/OCI images.
+You have completed the notebook introducing terrestrial data products from OCI. We suggest looking at the notebook on [PACE-OCI Part I Visualizations](https://nasa.github.io/oceandata-notebooks/notebooks/oci/satdata_visualization.html) for tips on making beautiful PACE-OCI images.
 
 </div>
 
