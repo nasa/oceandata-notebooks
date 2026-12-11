@@ -12,6 +12,7 @@ dependencies = []
 [project.optional-dependencies]
 # packages imported or otherwise required by notebooks
 notebooks = [
+  "abpm @ git+https://github.com/JinghuiWU/abpm-npp.git@v2.2.1",
   "cartopy>=0.23.0",
   "cf-xarray>=0.9.4",
   "cmocean>=4.0.3",
