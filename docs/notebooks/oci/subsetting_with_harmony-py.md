@@ -107,11 +107,6 @@ harmony_client = harmony.Client(token=earthaccess.get_edl_token())
 Define which data set you’d like to access using either the dataset `short_name` or its collection `concept_id`. For this example, we’ll use PACE OCI Level-2 Regional Ocean Biogeochemical Properties Data (PACE_OCI_L2_BGC).
 
 ```{code-cell} ipython3
----
-collapsed: true
-jupyter:
-  outputs_hidden: true
----
 capabilities_request = harmony.CapabilitiesRequest(short_name="PACE_OCI_L2_BGC")
 capabilities = harmony_client.submit(capabilities_request)
 capabilities["summary"]

@@ -50,6 +50,7 @@ We begin by importing the packages used in this notebook. At first glance, the `
 import cartopy
 import cf_xarray  # noqa: F401
 import earthaccess
+import hvplot.xarray  # noqa: F401
 import matplotlib.pyplot as plt
 import plotly.graph_objects as go
 import xarray as xr
@@ -313,7 +314,7 @@ if not earthaccess.__store__.in_region:
     paths = earthaccess.download(results, "granules")
 ```
 
-The Level-3M data products come binned and gridded on a global projection at multiple temporal and spatial resolutions. The granule shown here is a monthly, 0.1 degree aggregate. We'll conclude by dropping in a nifty interactive visualization brought to you by the `plotly` package. Since the original dataset is fairly large, we'll first coarsen it by a factor of 6 along each spatial dimension to reduce rendering time while retaining the overall spatial patterns.
+The Level-3M data products come binned and gridded on a global projection at multiple temporal and spatial resolutions. The granule shown here is a monthly, 0.1 degree aggregate. We'll conclude by dropping in a nifty interactive visualization brought to you by the `hvplot` package.
 
 ```{code-cell} ipython3
 dataset = xr.open_dataset(paths[0])
@@ -328,10 +329,9 @@ panel = array.hvplot(
     widget_location="top",
     rasterize=True,
 )
-panel
 ```
 
-The `panel` will compute each visualization on-the-fly when run in a notebook attached to a kernel process, but does not display on a static website. For the next cell, however, the output displays nicely on a website due to two customizations. First, `panel.embed()` caches the view of each variable as data. Second, we have already set `rasterize=True` to reduce the volume of that data.
+The `panel` object will compute each visualization on-the-fly, but only when run in a notebook attached to a kernel process. So showing `panel` by itself would not display on a static website. In the next cell, however, the output displays nicely on a website due to two customizations. First, `panel.embed()` caches the view of each variable as data. Second, we have already set `rasterize=True` to reduce the volume of that data.
 
 ```{code-cell} ipython3
 panel.embed()
