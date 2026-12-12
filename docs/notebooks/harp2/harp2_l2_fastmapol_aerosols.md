@@ -315,7 +315,7 @@ These events show contrasting signals in both SSA and FVF, indicating they are l
 
 +++
 
-## 5. Filter higher-uncertainty, low AOD pixels
+## 4. Filter higher-uncertainty, low AOD pixels
 
 +++
 
@@ -357,7 +357,7 @@ The difference in appearance in the filtered maps below versus the unfiltered pl
 
 +++
 
-## 6. Advanced quality assessment
+## 5. Advanced quality assessment
 
 +++
 
@@ -437,7 +437,7 @@ The majority of pixels have a quality flag of 3, indicating that most retrievals
 
 +++
 
-## 7. Multi-angle data mask for cloud and data screening
+## 6. Multi-angle data mask for cloud and data screening
 
 +++
 
