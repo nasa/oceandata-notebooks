@@ -72,6 +72,11 @@ ci = [
   "jupytext>=1.17.2",
 ]
 
+[dependency-groups]
+wheels = [
+  "gpig @ git+https://github.com/max-danenhower/pace-rrs-inversions-pigments.git",
+  "sdp @ git+https://github.com/max-danenhower/rrs-SDP-pigments.git",  
+]
 
 [tool.conda-lock]
 default-non-conda-source = "pip"

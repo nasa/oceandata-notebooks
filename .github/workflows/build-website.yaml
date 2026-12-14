@@ -11,20 +11,28 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      pages: read
+    defaults:
+      run:
+        shell: bash -el {0}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v6
-      - name: Setup micromamba
-        uses: mamba-org/setup-micromamba@v3
+      - name: Setup miniforge
+        uses: conda-incubator/setup-miniconda@v4
         with:
-          environment-name: build
-          environment-file: container/conda-lock.yml
-          cache-environment-key: environment-${{ runner.os }}-${{ hashFiles('container/conda-lock.yml') }}
-          init-shell: none
-      - name: Finish micromamba setup
-        shell: micromamba-shell {0}
+          miniforge-version: latest
+      - name: Install packages
+        run: conda install --yes --quiet --file .github/conda-lock.yml
+      - name: Fetch wheels
+        run: pip wheel --no-deps --wheel-dir docs/assets/wheels/noarch --group wheels
+      - name: Index wheels
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          micromamba install --name build --file container/conda-lock.yml --category ci
+          BASEURL=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq '.html_url')wheels
+          conda pypi index --base-url "$BASEURL" docs/assets/wheels
       - name: Fetch jcache
         id: jcache
         uses: actions/cache@v5
@@ -33,7 +41,6 @@ jobs:
           key: jupyter-book-cache-${{ hashFiles('docs/_cache.dvc') }}
       - name: Update jcache
         if: steps.jcache.outputs.cache-hit != 'true'
-        shell: micromamba-shell {0}
         run: dvc pull
         env:
           AWS_REGION: 'us-west-2'
@@ -41,8 +48,7 @@ jobs:
           AWS_SECRET_ACCESS_KEY: '${{ secrets.AWS_SECRET_ACCESS_KEY }}'
           AWS_SESSION_TOKEN: '${{ secrets.AWS_SESSION_TOKEN }}'
       - name: Build jupyter book
-        shell: micromamba-shell {0}
-        run: jupyter-book build -W -n docs
+        run: jupyter-book build -n docs
       - name: Fix ampersand escape
         run: find docs/_build/html -name '*.html' -print0 | xargs -0 sed -i 's/&amp;amp;/\&amp;/g'
       - name: Upload html

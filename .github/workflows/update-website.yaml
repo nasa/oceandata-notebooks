@@ -4,10 +4,14 @@ on:
     paths:
       - .github/workflows/build-website.yaml
       - .github/workflows/update-website.yaml
+      - .github/conda-lock.yml
+      - pyproject.toml
       - docs/**
 jobs:
   call:
     uses: ./.github/workflows/build-website.yaml
+    permissions:
+      pages: read
     with:
       upload: &UPLOAD ${{ github.ref == 'refs/heads/main' || github.repository_owner != 'nasa' }}
     secrets: inherit
