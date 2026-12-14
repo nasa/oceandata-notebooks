@@ -1,0 +1,9 @@
+category: hub
+dependencies:
+  - awscli>=2.35.9
+  - dask-gateway>=2024.1.0
+  - jupyter-server-proxy>=4.6.0
+  - jupyter-sshd-proxy>=0.3.0
+  - jupyterhub-singleuser>=5.4.0
+  - jupyterlab-git>=0.55.0
+  - jupyterlab-h5web>=12.3.0

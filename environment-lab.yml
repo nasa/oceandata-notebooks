@@ -1,0 +1,13 @@
+category: lab
+dependencies:
+  - bash_kernel>=0.9.3 # [unix]
+  - black>=24.10.0
+  - boto3>=1.35.36
+  - dask-labextension>=7.0.0
+  - isort>=5.13.2
+  - jupyter-resource-usage>=1.2.0
+  - jupyterlab_code_formatter>=3.0.2
+  - jupyterlab-myst>=2.4.3
+  - jupyterlab>=4.4.9
+  - pre-commit>=4.0.1
+  - ruff>=0.7.1

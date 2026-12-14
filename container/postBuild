@@ -1,0 +1,4 @@
+#!/bin/bash
+set -e
+conda update --yes --quiet --name base conda
+conda clean --yes --all --force-pkgs-dirs

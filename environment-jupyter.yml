@@ -1,6 +1,0 @@
-channels:
-  - conda-forge
-dependencies:
-  - python  # TODO: empty list is an error
-  - bash_kernel>=0.9.3  # [unix]
-category: jupyter

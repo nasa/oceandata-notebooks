@@ -1,8 +1,8 @@
-name: Container image
+name: Update image
 on:
   push:
     paths: &paths
-      - .github/workflows/container-image.yaml
+      - .github/workflows/update-image.yaml
       - container/**
     branches:
       - main
@@ -15,14 +15,9 @@ on:
 jobs:
   build_and_push:
     runs-on: ubuntu-latest
-    strategy:
-      max-parallel: 1
-      matrix:
-        name:
-          - jupyterlab
     env:
       REGISTRY: ghcr.io
-      IMAGE_NAME: oceandata-${{ matrix.name }}
+      IMAGE_NAME: oceandata-jupyterlab
       BUILDX_NO_DEFAULT_ATTESTATIONS: 1
     permissions:
       packages: write
@@ -82,7 +77,7 @@ jobs:
           --subdir container
           --image-name "$FIRST_TAG"
           --target-repo-dir /srv/container
-          --appendix "$(cat container/appendix-${{ matrix.name }} container/appendix)"
+          --appendix "$(<container/appendix)"
           --DockerEngine.extra_buildx_build_args=--cache-from="type=registry,ref=$CACHE"
           --DockerEngine.extra_buildx_build_args=--cache-to="type=registry,ref=$CACHE,mode=max"
           $TAGS
