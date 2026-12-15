@@ -1,0 +1,6 @@
+outs:
+- md5: 5ed1a7198c3a8ed0c14a487039b37791.dir
+  size: 347341566
+  nfiles: 60
+  hash: md5
+  path: _cache
