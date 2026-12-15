@@ -13,7 +13,7 @@ conda export --no-build --format yml |
   awk '/^dependencies:/{print "pinned_packages:"; f=1; next} /^prefix:/{f=0} f' |
   conda config --stdin
 conda-lock lock --no-mamba --without-cuda --check-input-hash \
-  --channel "https://itcarroll.github.io/oceandata-notebooks/wheels" \
+  --channel "https://nasa.github.io/oceandata-notebooks/wheels" \
   --channel conda-pypi \
   --channel conda-forge \
   --platform linux-64 \
