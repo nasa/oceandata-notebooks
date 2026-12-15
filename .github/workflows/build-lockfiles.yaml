@@ -39,14 +39,14 @@ jobs:
           $PWD sh -c 'LOCK="$PWD/lock"; cd /srv/lock; $LOCK'
       - name: Commit lockfile changes
         env:
-          HEAD: ${{ github.event.pull_request.head.ref }}
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
           [ -z "$(git status --porcelain -- conda-lock.yml)" ] && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git stash --include-untracked
-          git checkout -B "$HEAD" "origin/$HEAD"
-          git stash pop
+          git fetch --no-tags --depth=1 origin "$HEAD_SHA"
+          git switch --detach "$HEAD_SHA"
           git add --all
           git commit -m "generate lockfiles"
-          git push
+          git push origin "HEAD:$HEAD_REF"
