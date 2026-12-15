@@ -30,4 +30,4 @@ dependencies:
   - sdp>=1.0[extras=ray]
   - seaborn>=0.13.2
   - tqdm>=4.66.5
-  - xarray>=2026.04.0
+  - xarray>=2026.05.0
