@@ -1,16 +1,16 @@
 ---
 jupytext:
-  notebook_metadata_filter: -all,kernelspec,jupytext
   cell_metadata_filter: all,-trusted
+  notebook_metadata_filter: -all,kernelspec,jupytext
   text_representation:
     extension: .md
     format_name: myst
     format_version: 0.13
-    jupytext_version: 1.19.5
+    jupytext_version: 1.19.7
 kernelspec:
-  name: python3
   display_name: Python 3 (ipykernel)
   language: python
+  name: python3
 ---
 
 # Explore SeaBASS Tools
@@ -81,7 +81,7 @@ auth = earthaccess.login()
 
 # 2. Import SeaBASS software tools
 
-Now, we'll import the SeaBASS Utilities python package. The `seabass_utilities` package is a collection of Python functions developed to assist with SeaBASS data processing, file manipulation, and mapping tasks, originally developed at NASA Goddard Space Flight Center (GSFC). If you are using the Ocean Biology Docker image on a cloud platform such as StratusGeo or the NASA Research Platform, the `seabass-utils` Python library has been installed. Alternatively, you can find instructions on installing this package on the [SeaBASS website](https://seabass.gsfc.nasa.gov/wiki/seabass_tools#SeaBASS%20Utilities%20python%20package).
+Now, we'll import the SeaBASS Utilities python package. The `seabass-utils` package is a collection of Python functions developed to assist with SeaBASS data processing, file manipulation, and mapping tasks, originally developed at NASA Goddard Space Flight Center (GSFC). If you are using the Ocean Biology Docker image on a cloud platform such as StratusGeo or the NASA Research Platform, the `seabass-utils` Python library has been installed. Alternatively, you can find instructions on installing this package on the [SeaBASS website](https://seabass.gsfc.nasa.gov/wiki/seabass_tools#SeaBASS%20Utilities%20python%20package).
 
 ```{code-cell} ipython3
 import seabass_utils as sb
@@ -89,7 +89,7 @@ from seabass_utils import fd_matchup as fd
 from seabass_utils import mk_matchup as mk
 ```
 
-Let's check the version of `sb_utilities`:
+Let's check the version of `seabass-utils`:
 
 ```{code-cell} ipython3
 print(version("seabass-utils"))
@@ -97,7 +97,7 @@ print(version("seabass-utils"))
 
 We recommend updating to the latest release available on the [SeaBASS website](https://seabass.gsfc.nasa.gov/wiki/seabass_tools#SeaBASS%20Utilities%20python%20package). At the time of this tutorial, the most recent version is 0.0.6.
 
-Let's take a look at all the functions that are in the `sb_utilities` package.
+Let's take a look at all the functions that are in the `seabass-utils` package.
 
 ```{code-cell} ipython3
 dir(sb)
