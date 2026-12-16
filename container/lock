@@ -5,7 +5,7 @@ set -euo pipefail
 conda install --yes --quiet "awscli>=2"
 
 # add conda lock to "base", replacing vendored conda with the real deal
-conda run --name base pip install git+https://github.com/itcarroll/conda-lock.git
+conda run --name base pip install git+https://github.com/itcarroll/conda-lock.git@54a488c3d92e0212965d9b9ea119a7ad6c540076
 
 # configure pinned_packages (i.e. constraints) from active environment
 conda config --clear pinned_packages
