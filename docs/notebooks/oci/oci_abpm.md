@@ -14,7 +14,7 @@ kernelspec:
 
 **Author(s):** Jinghui Wu (Lamont-Doherty Earth Observatory at Columbia University)
 
-Last updated: December 10, 2026
+Last updated: December 17, 2026
 
 <div class="alert alert-success" role="alert">
 
@@ -42,8 +42,8 @@ $$\mathrm{NPP} = \int_0^{Z_{eu}} \int_{400}^{700} \phi(z)\, a_{ph}(\lambda)\, E(
 
 * $a_{ph}(\lambda)$: phytoplankton absorption from the PACE OCI GIOP product ($a_{ph}(442)$ with the HOPE spectral shape),
 * $E(z,\lambda)$: underwater light from the PACE OCI daily PAR and $K_d(\lambda)$ (Lee et al., 2005) computed from the GIOP absorption and backscattering, down to the euphotic depth $Z_{eu}$ (Lee et al., 2007),
-* $\phi_m$: the maximum quantum yield of carbon fixation, predicted from 8 393 in situ measurements by a hierarchical model (season × dynamic biogeochemical province "BIOME" × ocean basin, plus SST), increasing with depth as $\phi_m(z) = \phi_{m0}\, e^{\,b \min(z/Z_{eu},\,1)}$,
-* $K_\phi$: the light-saturation parameter ($E_k$ × day length) from in situ P–E experiments: a surface value $K_{\phi0}$ for each BIOME and season, decreasing with depth as $K_\phi(z) = K_{\phi0}\, e^{\,c \min(z/Z_{eu},\,1)}$ (low-light acclimation, $c = -0.76$), with an exponential light response integrated over a half-sine day.
+* $\phi_m$: the maximum quantum yield of carbon fixation, predicted from 8 264 in situ measurements by a hierarchical model (season × dynamic biogeochemical province "BIOME" × ocean basin, plus SST, blended across basin boundaries), increasing with depth as $\phi_m(z) = \phi_{m0}\, e^{\,b \min(z/Z_{eu},\,1)}$,
+* $K_\phi$: the light-saturation parameter ($E_k$ × day length) from in situ P–E experiments: a surface value $K_{\phi0}$ for each BIOME and season, decreasing with depth as $K_\phi(z) = K_{\phi0}\, e^{\,c \min(z/Z_{eu},\,1)}$ (low-light acclimation, $c = -0.83$), with an exponential light response integrated over a half-sine day.
 
 The model files (fitted $\phi_m$ model, $K_\phi$ table and the seasonal BIOMES map) are packaged with the code, so the only inputs are three NASA L3M granules: PACE OCI IOP, PACE OCI PAR and SST.
 
@@ -91,7 +91,7 @@ Assign "global" variables, which could be anything you want to define once and u
 crs = ccrs.PlateCarree()
 ```
 
-This tutorial was written for version 2.2 of `abpm`.
+This tutorial was written for version 2.3 of `abpm`.
 
 ```{code-cell}
 abpm.__version__
@@ -101,7 +101,7 @@ abpm.__version__
 
 +++
 
-We need the following data to run AbPM, all from the same period (here the monthly composite of July 2026, the time scale of the AbPM product; daily `DAY` and 8-day `8D` granules work the same way):
+We need the following data to run AbPM, all from the same period (here the monthly composite of July 2026; daily `DAY` and 8-day `8D` granules work the same way):
 
 * IOP: PACE OCI L3M IOP (GIOP) — `aph_442`, `adg_442`, `adg_s`, `bbp_442`, `bbp_s`
 * PAR: PACE OCI L3M PAR — `par_day_planar_above`
@@ -245,7 +245,7 @@ L3_utils.integrate(npp, days=31)
 
 +++
 
-The AbPM product of the paper is computed on a 0.25° grid (the grid of the BIOMES and of the $\phi_m$ model) from the 6 × 6 block mean of the 4 km inputs, with a 30-member Monte-Carlo uncertainty (log-normal perturbations of $\phi_m$ by its predictive error, $K_\phi$ by 30 %, PAR by 10 % and $a_{ph}$ by 35 %). `coarsen=6` and `n_mc=30` reproduce it. Let's do this for the North Atlantic:
+The AbPM product of the paper is computed on a 0.25° grid (the grid of the BIOMES and of the $\phi_m$ model) from the 6 × 6 block mean of the 4 km inputs, with a 500-member Monte-Carlo uncertainty (log-normal perturbations of $\phi_m$ by its predictive error, $K_\phi$ by 30 %, PAR by 10 % and $a_{ph}$ by 35 %). `coarsen=6` gives this grid; we use `n_mc=30` to keep the run short. Let's do this for the North Atlantic:
 
 ```{code-cell}
 bbox = (-80, 20, -5, 66)
