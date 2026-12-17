@@ -54,6 +54,8 @@ parts:
             title: Spectral Derivative Pigments (SDP)
           - file: notebooks/oci/oci_moana
             title: Multi Ordination ANAlysis (MOANA)
+          - file: notebooks/oci/oci_abpm
+            title: Net Primary Production (AbPM)
           - file: notebooks/oci/accessing_CLOSE_data
             title: Access the CLOSE Dataset
 
