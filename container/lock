@@ -1,0 +1,61 @@
+#!/bin/bash
+set -euo pipefail
+
+# ensure tightly pinned awscli is possible
+conda install --yes --quiet "awscli>=2"
+
+# add conda lock to "base", replacing vendored conda with the real deal
+conda run --name base pip install git+https://github.com/itcarroll/conda-lock.git@54a488c3d92e0212965d9b9ea119a7ad6c540076
+
+# configure pinned_packages (i.e. constraints) from active environment
+conda config --clear pinned_packages
+conda export --no-build --format yml |
+  awk '/^dependencies:/{print "pinned_packages:"; f=1; next} /^prefix:/{f=0} f' |
+  conda config --stdin
+conda-lock lock --no-mamba --without-cuda --check-input-hash \
+  --channel "https://nasa.github.io/oceandata-notebooks/wheels" \
+  --channel conda-pypi \
+  --channel conda-forge \
+  --platform linux-64 \
+  --platform osx-64 \
+  --platform win-64 \
+  --platform linux-aarch64 \
+  --platform osx-arm64 \
+  --file environment.yml \
+  --file environment-ci.yml \
+  --file environment-lab.yml \
+  --file environment-hub.yml \
+  --lockfile conda-lock.yml
+
+# make `conda install` compatible lockfiles
+python - <<'EOF'
+import json
+import yaml
+
+with open("conda-lock.yml") as f:
+    lockfile = yaml.safe_load(f)
+group = {
+    ".github": {"ci"},
+    "docs": {"notebooks", "lab", "ci"},
+    "container": {"notebooks", "lab", "hub", "ci"},
+}
+for key, value in group.items():
+    package = set()
+    for item in lockfile["package"]:
+        if item.get("category") in value:
+            item = item.copy()
+            item["category"] = "main"
+            item["optional"] = False
+            item = json.dumps(item, sort_keys=False)
+            package.add(item)
+    _lockfile = {
+        "version": lockfile["version"],
+        "metadata": {
+            "channels": lockfile["metadata"]["channels"],
+            "platforms": lockfile["metadata"]["platforms"],
+        },
+        "package": [json.loads(i) for i in package],
+    }    
+    with open(f"{key}/conda-lock.yml", "w") as file:
+        yaml.safe_dump(_lockfile, file, sort_keys=False)
+EOF

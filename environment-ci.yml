@@ -1,0 +1,6 @@
+category: ci
+dependencies:
+  - conda-forge::dvc>=3.63.1
+  - dvc-s3>=3.3.0  # see https://github.com/conda/conda-pypi/issues/597
+  - jupyter-book>=1.0,<2.0.0a0
+  - jupytext>=1.17.2

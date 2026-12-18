@@ -1,15 +1,13 @@
 # requested
 imagemagick
 groff
+vim-tiny
 
 # required by jupyter-sshd-proxy
 openssh-server
 
 # required by OCSSW
 attr
-
-# required by Navteca/OSS
-fuse
 
 # # required by nbconvert and myst
 # pandoc

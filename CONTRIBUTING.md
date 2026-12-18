@@ -42,84 +42,7 @@ The following sections relate to the content of this repository as follows:
 [Help Hub]: https://nasa.github.io/oceandata-notebooks
 [GitHub Pages]: https://docs.github.com/en/pages
 
-+++
-
-## Jupytext Sync
-
-+++
-
-As noted in the README, working with ".ipynb" files in the "notebooks" folder is the supported approach.
-Running some of the ".md" files in the "docs/notebooks" folder creates output, which we don't want to accidentally
-commit.
-
-```{code-cell} ipython3
-:scrolled: true
-
-jupytext --sync $(git ls-files docs/notebooks)
-```
-
-## Reproducible Environment
-
-+++
-
-The `conda-lock.yml` file records all packages, locked to explicit versions, used by Help Hub contributors and in the container image.
-It includes the packages specified in `pyproject.toml` and multiple `environment-*.yml` files, along with all their dependencies.
-The [conda-lock] tool generates this file, and `mamba` can install the packages it specifies in a conda [environment].
-
-The `conda-lock.yml` file includes multiple categories of dependencies; the container image is built with all but the `tools` category.
-If you are running this guide from the image, to get the additional tools used below, install them with `mamba`.
-
-[conda-lock]: https://conda.github.io/conda-lock/
-[environment]: https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html
-
-```{code-cell} ipython3
-:scrolled: true
-
-mamba install --yes --log-level error --category tools --file /srv/container/conda-lock.yml
-```
-
-If any package needs to be updated, e.g. `earthaccess`, then edit the following cell as needed and run it.
-
-```{raw-cell}
-# cell type is "Raw" for optional use
-conda-lock lock --lockfile container/conda-lock.yml --update earthaccess
-```
-
-If any dependency list is updated in `pyproject.toml` or any `environment-*.yml` file,
-then a new lock file should be generated, a new image built, and the new image used to execute all the notebooks (see below).
-Realistically, that's unlikely to be done manually for every change,
-but it really must be done before updating the `latest` tag on the GitHub Container Registry.
-
-```{raw-cell}
-:scrolled: true
-
-# cell type is "Raw" for optional use
-conda-lock lock --without-cuda --lockfile container/conda-lock.yml \
-  --file pyproject.toml \
-  --file environment-container.yml \
-  --file environment-jupyter.yml \
-  --file environment-notebooks.yml \
-  --file environment-tools.yml \
-  --file container/environment.yml
-```
-
-The `container` folder has additional configuration files that [repo2docker] uses to build the container image.
-The following command builds and runs the image locally, while the (.github/container-image.yml) workflow causes GitHub to build the image and deploy it to the GitHub Container Registry.
-
-If you have Docker available, you can build the image and run a container locally.
-
-```shell
-repo2docker \
-    --Repo2Docker.platform=linux/arm64 \
-    --appendix "$(< container/appendix)" \
-    --user-name "jovyan" \
-    container
-```
-
-[repo2docker]: https://repo2docker.readthedocs.io/
-[repo2docker-action]: https://github.com/marketplace/actions/repo2docker-action
-
-+++
++++ {"jp-MarkdownHeadingCollapsed": true}
 
 ## GitHub Pages Website
 
@@ -303,18 +226,101 @@ The `.github/workflows/deploy-website.yaml` file provides this instruction to Gi
 +++
 
 For every `import` statement, or if a notebook requires a package to be installed for a backend (e.g. h5netcdf),
-make sure the package is listed in the `notebooks` array under the `project.optional-dependencies` table in `pyproject.toml`,
-or in `environment-notebooks.yml`.
-The other keys in the table provide the additional dependencies needed for a working JupyterLab, for our container image, or for maintenance tasks.
-For each <EXTRA>, there is also an `environment-<EXTRA>.yml` containing `category: <EXTRA>`.
-These are Conda packages that are also part of the dependencies; we prefer PyPI packages when available.
+make sure the package is listed in the list called `notebooks` under the `project.optional-dependencies` table in `pyproject.toml`.
+The other lists in that table provide additional dependencies needed for a working JupyterLab, for our container image, or for GitHub workflows.
 
-1. `pyproject.toml` should be the only manifest file needed, but ...
-1. `environment-*.yml` each category of conda packages needs its own file, and
-1. `container/environment.yml` lists the package constraints we must inherit from `repo2docker`.
-1. `container/conda-lock.yml` is a combined conda-forge and pypi lock file that `repo2docker` ought to read
+1. `pyproject.toml` lists all the packages requested for installation (add dependencies to this file)
+1. `container/environment.yml` sets the Python version used by `repo2docker` (update Python version here)
+1. `container/conda-lock.yml` is a multi-platform lockfile used to build a container image and to share with users (do not manually edit)
+1. `docs/conda-lock.yml` is a multi-platform lockfile to share with users (do not manually edit)
 
 +++
+
+## Reproducible Environment
+
+```{code-cell} ipython3
+export DOCKER_HOST="unix:///var/folders/jg/_tm8_80s5w71t47zqy_64bzc0000gp/T/podman/podman-machine-default-api.sock"
+```
+
+```{code-cell} ipython3
+:scrolled: true
+
+repo2docker \
+  --Repo2Docker.platform=linux/arm64 \
+  --volume "$PWD:/srv/lock" \
+  --subdir container \
+  $PWD sh -c 'LOCK="$PWD/lock"; cd /srv/lock; $LOCK'
+```
+
+```{code-cell} ipython3
+:scrolled: true
+
+repo2docker \
+  --Repo2Docker.platform=linux/arm64 \
+  --appendix "$(<container/appendix-test)" \
+  --subdir container \
+  --no-run \
+  $PWD
+```
+
+```{code-cell} ipython3
+
+```
+
+The `conda-lock.yml` file records all packages, locked to explicit versions, used by Help Hub contributors and in the container image.
+It includes the packages specified in `pyproject.toml` and multiple `environment-*.yml` files, along with all their dependencies.
+The [conda-lock] tool generates this file, and `mamba` can install the packages it specifies in a conda [environment].
+
+The `conda-lock.yml` file includes multiple categories of dependencies; the container image is built with all but the `tools` category.
+If you are running this guide from the image, to get the additional tools used below, install them with `mamba`.
+
+[conda-lock]: https://conda.github.io/conda-lock/
+[environment]: https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html
+
++++
+
+If any package needs to be updated, e.g. `earthaccess`, then edit the following cell as needed and run it.
+
+```{raw-cell}
+# cell type is "Raw" for optional use
+conda-lock lock --lockfile container/conda-lock.yml --update earthaccess
+```
+
+If any dependency list is updated in `pyproject.toml` or any `environment-*.yml` file,
+then a new lock file should be generated, a new image built, and the new image used to execute all the notebooks (see below).
+Realistically, that's unlikely to be done manually for every change,
+but it really must be done before updating the `latest` tag on the GitHub Container Registry.
+
+```{raw-cell}
+:scrolled: true
+
+# cell type is "Raw" for optional use
+conda-lock lock --without-cuda --lockfile container/conda-lock.yml \
+  --file pyproject.toml \
+  --file environment-container.yml \
+  --file environment-jupyter.yml \
+  --file environment-notebooks.yml \
+  --file environment-tools.yml \
+  --file container/environment.yml
+```
+
+The `container` folder has additional configuration files that [repo2docker] uses to build the container image.
+The following command builds and runs the image locally, while the (.github/container-image.yml) workflow causes GitHub to build the image and deploy it to the GitHub Container Registry.
+
+If you have Docker available, you can build the image and run a container locally.
+
+```shell
+repo2docker \
+    --Repo2Docker.platform=linux/arm64 \
+    --appendix "$(< container/appendix)" \
+    --user-name "jovyan" \
+    container
+```
+
+[repo2docker]: https://repo2docker.readthedocs.io/
+[repo2docker-action]: https://github.com/marketplace/actions/repo2docker-action
+
++++ {"jp-MarkdownHeadingCollapsed": true}
 
 ## Automation and Checks (WIP)
 
