@@ -15,11 +15,11 @@
 version: 1
 metadata:
   content_hash:
-    linux-64: 37b0eab88636f682a0437d0ec617d816ead5708d667d8681d07fd57cc44acada
-    osx-64: 0b5adffb7f422832ff164be3f51558e12147e9c77619079b0182d6d157f4f735
-    win-64: d2ad32ffabdd4d33dd827583c393cf881143e9ca37a9c653f905c086241072af
-    linux-aarch64: efd778a8d0a8e45a96e6fd01179b753cc66842ef3b76dc529549006a47eaa39e
-    osx-arm64: 35de1175487f5fb0d4a1ecb22f8175862fc0d4eec49221bbf5088e4e1eb38a40
+    linux-64: ba89867bc9aa037a04226ed20d1986f30f25890304dc59291dbd093349f15581
+    osx-64: 9d0c07853b86445c3894a32f3fc6f79f021600961314a3057f3f0c5dab413201
+    win-64: 605c32ea7e50a1833033f13700cc710f2ba77120c790b2b687ec55549ca9f07e
+    linux-aarch64: 441dedff145a213a4256947d124e2253ae3201bfbe92aaba53831eca50be6de2
+    osx-arm64: 8217e42b1b44cbe5368cf0a1913f7338bb0947b891ea54f341cee5898d9317e2
   channels:
   - url: https://nasa.github.io/oceandata-notebooks/wheels
     used_env_vars: []
@@ -29,10 +29,10 @@ metadata:
     used_env_vars: []
   platforms:
   - linux-64
-  - osx-64
-  - win-64
   - linux-aarch64
+  - osx-64
   - osx-arm64
+  - win-64
   sources:
   - environment.yml
   - environment-ci.yml
@@ -13850,6 +13850,66 @@ package:
     sha256: 238a642cf1d295e1921347fc462d7b10110cb47f370ba22f6e1391776c3cec25
   category: ci
   optional: true
+- name: et_xmlfile
+  version: 2.0.0
+  manager: conda
+  platform: linux-64
+  dependencies:
+    python: '>=3.8'
+  url: https://files.pythonhosted.org/packages/c1/8b/5fe2cc11fee489817272089c4203e679c63b570a5aaeb18d852ae3cbba6a/et_xmlfile-2.0.0-py3-none-any.whl
+  hash:
+    md5: 2a0e42a250b2d8a56497969eb14a979d
+    sha256: 7a91720bc756843502c3b7504c77b8fe44217c85c537d85037f0f536151b2caa
+  category: notebooks
+  optional: true
+- name: et_xmlfile
+  version: 2.0.0
+  manager: conda
+  platform: linux-aarch64
+  dependencies:
+    python: '>=3.8'
+  url: https://files.pythonhosted.org/packages/c1/8b/5fe2cc11fee489817272089c4203e679c63b570a5aaeb18d852ae3cbba6a/et_xmlfile-2.0.0-py3-none-any.whl
+  hash:
+    md5: 2a0e42a250b2d8a56497969eb14a979d
+    sha256: 7a91720bc756843502c3b7504c77b8fe44217c85c537d85037f0f536151b2caa
+  category: notebooks
+  optional: true
+- name: et_xmlfile
+  version: 2.0.0
+  manager: conda
+  platform: osx-64
+  dependencies:
+    python: '>=3.8'
+  url: https://files.pythonhosted.org/packages/c1/8b/5fe2cc11fee489817272089c4203e679c63b570a5aaeb18d852ae3cbba6a/et_xmlfile-2.0.0-py3-none-any.whl
+  hash:
+    md5: 2a0e42a250b2d8a56497969eb14a979d
+    sha256: 7a91720bc756843502c3b7504c77b8fe44217c85c537d85037f0f536151b2caa
+  category: notebooks
+  optional: true
+- name: et_xmlfile
+  version: 2.0.0
+  manager: conda
+  platform: osx-arm64
+  dependencies:
+    python: '>=3.8'
+  url: https://files.pythonhosted.org/packages/c1/8b/5fe2cc11fee489817272089c4203e679c63b570a5aaeb18d852ae3cbba6a/et_xmlfile-2.0.0-py3-none-any.whl
+  hash:
+    md5: 2a0e42a250b2d8a56497969eb14a979d
+    sha256: 7a91720bc756843502c3b7504c77b8fe44217c85c537d85037f0f536151b2caa
+  category: notebooks
+  optional: true
+- name: et_xmlfile
+  version: 2.0.0
+  manager: conda
+  platform: win-64
+  dependencies:
+    python: '>=3.8'
+  url: https://files.pythonhosted.org/packages/c1/8b/5fe2cc11fee489817272089c4203e679c63b570a5aaeb18d852ae3cbba6a/et_xmlfile-2.0.0-py3-none-any.whl
+  hash:
+    md5: 2a0e42a250b2d8a56497969eb14a979d
+    sha256: 7a91720bc756843502c3b7504c77b8fe44217c85c537d85037f0f536151b2caa
+  category: notebooks
+  optional: true
 - name: executing
   version: 2.2.1
   manager: conda
@@ -14091,183 +14151,183 @@ package:
   category: notebooks
   optional: true
 - name: filelock
-  version: 4.6.1
+  version: 4.6.2
   manager: conda
   platform: linux-64
   dependencies:
     python: '>=3.11'
-  url: https://files.pythonhosted.org/packages/27/2d/cbdad25dc8ade52160e1fae87031eec54e819efe1e8d2ea59e7c48428c22/filelock-4.6.1-py3-none-any.whl
+  url: https://files.pythonhosted.org/packages/61/fe/ff61ca3deea39427f160258a1ab5219db9058893e3eca33f62c881d43614/filelock-4.6.2-py3-none-any.whl
   hash:
-    md5: 4ed707eea680b51251e9d60ece8e91c6
-    sha256: 0f1ee9110f1af1516e3261b747b6b0e37329f441130399837c305e1d1344a091
+    md5: 9da4eb12b04d77b7884e7cdca35bd887
+    sha256: 115d34506566898db8d5ff1e2a09a7a5714442ba3e85c9865bd8fa77d7ce3a05
   category: ci
   optional: true
 - name: filelock
-  version: 4.6.1
+  version: 4.6.2
   manager: conda
   platform: linux-64
   dependencies:
     python: '>=3.11'
-  url: https://files.pythonhosted.org/packages/27/2d/cbdad25dc8ade52160e1fae87031eec54e819efe1e8d2ea59e7c48428c22/filelock-4.6.1-py3-none-any.whl
+  url: https://files.pythonhosted.org/packages/61/fe/ff61ca3deea39427f160258a1ab5219db9058893e3eca33f62c881d43614/filelock-4.6.2-py3-none-any.whl
   hash:
-    md5: 4ed707eea680b51251e9d60ece8e91c6
-    sha256: 0f1ee9110f1af1516e3261b747b6b0e37329f441130399837c305e1d1344a091
+    md5: 9da4eb12b04d77b7884e7cdca35bd887
+    sha256: 115d34506566898db8d5ff1e2a09a7a5714442ba3e85c9865bd8fa77d7ce3a05
   category: lab
   optional: true
 - name: filelock
-  version: 4.6.1
+  version: 4.6.2
   manager: conda
   platform: linux-64
   dependencies:
     python: '>=3.11'
-  url: https://files.pythonhosted.org/packages/27/2d/cbdad25dc8ade52160e1fae87031eec54e819efe1e8d2ea59e7c48428c22/filelock-4.6.1-py3-none-any.whl
+  url: https://files.pythonhosted.org/packages/61/fe/ff61ca3deea39427f160258a1ab5219db9058893e3eca33f62c881d43614/filelock-4.6.2-py3-none-any.whl
   hash:
-    md5: 4ed707eea680b51251e9d60ece8e91c6
-    sha256: 0f1ee9110f1af1516e3261b747b6b0e37329f441130399837c305e1d1344a091
+    md5: 9da4eb12b04d77b7884e7cdca35bd887
+    sha256: 115d34506566898db8d5ff1e2a09a7a5714442ba3e85c9865bd8fa77d7ce3a05
   category: notebooks
   optional: true
 - name: filelock
-  version: 4.6.1
+  version: 4.6.2
   manager: conda
   platform: linux-aarch64
   dependencies:
     python: '>=3.11'
-  url: https://files.pythonhosted.org/packages/27/2d/cbdad25dc8ade52160e1fae87031eec54e819efe1e8d2ea59e7c48428c22/filelock-4.6.1-py3-none-any.whl
+  url: https://files.pythonhosted.org/packages/61/fe/ff61ca3deea39427f160258a1ab5219db9058893e3eca33f62c881d43614/filelock-4.6.2-py3-none-any.whl
   hash:
-    md5: 4ed707eea680b51251e9d60ece8e91c6
-    sha256: 0f1ee9110f1af1516e3261b747b6b0e37329f441130399837c305e1d1344a091
+    md5: 9da4eb12b04d77b7884e7cdca35bd887
+    sha256: 115d34506566898db8d5ff1e2a09a7a5714442ba3e85c9865bd8fa77d7ce3a05
   category: ci
   optional: true
 - name: filelock
-  version: 4.6.1
+  version: 4.6.2
   manager: conda
   platform: linux-aarch64
   dependencies:
     python: '>=3.11'
-  url: https://files.pythonhosted.org/packages/27/2d/cbdad25dc8ade52160e1fae87031eec54e819efe1e8d2ea59e7c48428c22/filelock-4.6.1-py3-none-any.whl
+  url: https://files.pythonhosted.org/packages/61/fe/ff61ca3deea39427f160258a1ab5219db9058893e3eca33f62c881d43614/filelock-4.6.2-py3-none-any.whl
   hash:
-    md5: 4ed707eea680b51251e9d60ece8e91c6
-    sha256: 0f1ee9110f1af1516e3261b747b6b0e37329f441130399837c305e1d1344a091
+    md5: 9da4eb12b04d77b7884e7cdca35bd887
+    sha256: 115d34506566898db8d5ff1e2a09a7a5714442ba3e85c9865bd8fa77d7ce3a05
   category: lab
   optional: true
 - name: filelock
-  version: 4.6.1
+  version: 4.6.2
   manager: conda
   platform: linux-aarch64
   dependencies:
     python: '>=3.11'
-  url: https://files.pythonhosted.org/packages/27/2d/cbdad25dc8ade52160e1fae87031eec54e819efe1e8d2ea59e7c48428c22/filelock-4.6.1-py3-none-any.whl
+  url: https://files.pythonhosted.org/packages/61/fe/ff61ca3deea39427f160258a1ab5219db9058893e3eca33f62c881d43614/filelock-4.6.2-py3-none-any.whl
   hash:
-    md5: 4ed707eea680b51251e9d60ece8e91c6
-    sha256: 0f1ee9110f1af1516e3261b747b6b0e37329f441130399837c305e1d1344a091
+    md5: 9da4eb12b04d77b7884e7cdca35bd887
+    sha256: 115d34506566898db8d5ff1e2a09a7a5714442ba3e85c9865bd8fa77d7ce3a05
   category: notebooks
   optional: true
 - name: filelock
-  version: 4.6.1
+  version: 4.6.2
   manager: conda
   platform: osx-64
   dependencies:
     python: '>=3.11'
-  url: https://files.pythonhosted.org/packages/27/2d/cbdad25dc8ade52160e1fae87031eec54e819efe1e8d2ea59e7c48428c22/filelock-4.6.1-py3-none-any.whl
+  url: https://files.pythonhosted.org/packages/61/fe/ff61ca3deea39427f160258a1ab5219db9058893e3eca33f62c881d43614/filelock-4.6.2-py3-none-any.whl
   hash:
-    md5: 4ed707eea680b51251e9d60ece8e91c6
-    sha256: 0f1ee9110f1af1516e3261b747b6b0e37329f441130399837c305e1d1344a091
+    md5: 9da4eb12b04d77b7884e7cdca35bd887
+    sha256: 115d34506566898db8d5ff1e2a09a7a5714442ba3e85c9865bd8fa77d7ce3a05
   category: ci
   optional: true
 - name: filelock
-  version: 4.6.1
+  version: 4.6.2
   manager: conda
   platform: osx-64
   dependencies:
     python: '>=3.11'
-  url: https://files.pythonhosted.org/packages/27/2d/cbdad25dc8ade52160e1fae87031eec54e819efe1e8d2ea59e7c48428c22/filelock-4.6.1-py3-none-any.whl
+  url: https://files.pythonhosted.org/packages/61/fe/ff61ca3deea39427f160258a1ab5219db9058893e3eca33f62c881d43614/filelock-4.6.2-py3-none-any.whl
   hash:
-    md5: 4ed707eea680b51251e9d60ece8e91c6
-    sha256: 0f1ee9110f1af1516e3261b747b6b0e37329f441130399837c305e1d1344a091
+    md5: 9da4eb12b04d77b7884e7cdca35bd887
+    sha256: 115d34506566898db8d5ff1e2a09a7a5714442ba3e85c9865bd8fa77d7ce3a05
   category: lab
   optional: true
 - name: filelock
-  version: 4.6.1
+  version: 4.6.2
   manager: conda
   platform: osx-64
   dependencies:
     python: '>=3.11'
-  url: https://files.pythonhosted.org/packages/27/2d/cbdad25dc8ade52160e1fae87031eec54e819efe1e8d2ea59e7c48428c22/filelock-4.6.1-py3-none-any.whl
+  url: https://files.pythonhosted.org/packages/61/fe/ff61ca3deea39427f160258a1ab5219db9058893e3eca33f62c881d43614/filelock-4.6.2-py3-none-any.whl
   hash:
-    md5: 4ed707eea680b51251e9d60ece8e91c6
-    sha256: 0f1ee9110f1af1516e3261b747b6b0e37329f441130399837c305e1d1344a091
+    md5: 9da4eb12b04d77b7884e7cdca35bd887
+    sha256: 115d34506566898db8d5ff1e2a09a7a5714442ba3e85c9865bd8fa77d7ce3a05
   category: notebooks
   optional: true
 - name: filelock
-  version: 4.6.1
+  version: 4.6.2
   manager: conda
   platform: osx-arm64
   dependencies:
     python: '>=3.11'
-  url: https://files.pythonhosted.org/packages/27/2d/cbdad25dc8ade52160e1fae87031eec54e819efe1e8d2ea59e7c48428c22/filelock-4.6.1-py3-none-any.whl
+  url: https://files.pythonhosted.org/packages/61/fe/ff61ca3deea39427f160258a1ab5219db9058893e3eca33f62c881d43614/filelock-4.6.2-py3-none-any.whl
   hash:
-    md5: 4ed707eea680b51251e9d60ece8e91c6
-    sha256: 0f1ee9110f1af1516e3261b747b6b0e37329f441130399837c305e1d1344a091
+    md5: 9da4eb12b04d77b7884e7cdca35bd887
+    sha256: 115d34506566898db8d5ff1e2a09a7a5714442ba3e85c9865bd8fa77d7ce3a05
   category: ci
   optional: true
 - name: filelock
-  version: 4.6.1
+  version: 4.6.2
   manager: conda
   platform: osx-arm64
   dependencies:
     python: '>=3.11'
-  url: https://files.pythonhosted.org/packages/27/2d/cbdad25dc8ade52160e1fae87031eec54e819efe1e8d2ea59e7c48428c22/filelock-4.6.1-py3-none-any.whl
+  url: https://files.pythonhosted.org/packages/61/fe/ff61ca3deea39427f160258a1ab5219db9058893e3eca33f62c881d43614/filelock-4.6.2-py3-none-any.whl
   hash:
-    md5: 4ed707eea680b51251e9d60ece8e91c6
-    sha256: 0f1ee9110f1af1516e3261b747b6b0e37329f441130399837c305e1d1344a091
+    md5: 9da4eb12b04d77b7884e7cdca35bd887
+    sha256: 115d34506566898db8d5ff1e2a09a7a5714442ba3e85c9865bd8fa77d7ce3a05
   category: lab
   optional: true
 - name: filelock
-  version: 4.6.1
+  version: 4.6.2
   manager: conda
   platform: osx-arm64
   dependencies:
     python: '>=3.11'
-  url: https://files.pythonhosted.org/packages/27/2d/cbdad25dc8ade52160e1fae87031eec54e819efe1e8d2ea59e7c48428c22/filelock-4.6.1-py3-none-any.whl
+  url: https://files.pythonhosted.org/packages/61/fe/ff61ca3deea39427f160258a1ab5219db9058893e3eca33f62c881d43614/filelock-4.6.2-py3-none-any.whl
   hash:
-    md5: 4ed707eea680b51251e9d60ece8e91c6
-    sha256: 0f1ee9110f1af1516e3261b747b6b0e37329f441130399837c305e1d1344a091
+    md5: 9da4eb12b04d77b7884e7cdca35bd887
+    sha256: 115d34506566898db8d5ff1e2a09a7a5714442ba3e85c9865bd8fa77d7ce3a05
   category: notebooks
   optional: true
 - name: filelock
-  version: 4.6.1
+  version: 4.6.2
   manager: conda
   platform: win-64
   dependencies:
     python: '>=3.11'
-  url: https://files.pythonhosted.org/packages/27/2d/cbdad25dc8ade52160e1fae87031eec54e819efe1e8d2ea59e7c48428c22/filelock-4.6.1-py3-none-any.whl
+  url: https://files.pythonhosted.org/packages/61/fe/ff61ca3deea39427f160258a1ab5219db9058893e3eca33f62c881d43614/filelock-4.6.2-py3-none-any.whl
   hash:
-    md5: 4ed707eea680b51251e9d60ece8e91c6
-    sha256: 0f1ee9110f1af1516e3261b747b6b0e37329f441130399837c305e1d1344a091
+    md5: 9da4eb12b04d77b7884e7cdca35bd887
+    sha256: 115d34506566898db8d5ff1e2a09a7a5714442ba3e85c9865bd8fa77d7ce3a05
   category: ci
   optional: true
 - name: filelock
-  version: 4.6.1
+  version: 4.6.2
   manager: conda
   platform: win-64
   dependencies:
     python: '>=3.11'
-  url: https://files.pythonhosted.org/packages/27/2d/cbdad25dc8ade52160e1fae87031eec54e819efe1e8d2ea59e7c48428c22/filelock-4.6.1-py3-none-any.whl
+  url: https://files.pythonhosted.org/packages/61/fe/ff61ca3deea39427f160258a1ab5219db9058893e3eca33f62c881d43614/filelock-4.6.2-py3-none-any.whl
   hash:
-    md5: 4ed707eea680b51251e9d60ece8e91c6
-    sha256: 0f1ee9110f1af1516e3261b747b6b0e37329f441130399837c305e1d1344a091
+    md5: 9da4eb12b04d77b7884e7cdca35bd887
+    sha256: 115d34506566898db8d5ff1e2a09a7a5714442ba3e85c9865bd8fa77d7ce3a05
   category: lab
   optional: true
 - name: filelock
-  version: 4.6.1
+  version: 4.6.2
   manager: conda
   platform: win-64
   dependencies:
     python: '>=3.11'
-  url: https://files.pythonhosted.org/packages/27/2d/cbdad25dc8ade52160e1fae87031eec54e819efe1e8d2ea59e7c48428c22/filelock-4.6.1-py3-none-any.whl
+  url: https://files.pythonhosted.org/packages/61/fe/ff61ca3deea39427f160258a1ab5219db9058893e3eca33f62c881d43614/filelock-4.6.2-py3-none-any.whl
   hash:
-    md5: 4ed707eea680b51251e9d60ece8e91c6
-    sha256: 0f1ee9110f1af1516e3261b747b6b0e37329f441130399837c305e1d1344a091
+    md5: 9da4eb12b04d77b7884e7cdca35bd887
+    sha256: 115d34506566898db8d5ff1e2a09a7a5714442ba3e85c9865bd8fa77d7ce3a05
   category: notebooks
   optional: true
 - name: filetype
@@ -14619,10 +14679,10 @@ package:
   manager: conda
   platform: linux-64
   dependencies: {}
-  url: https://conda.anaconda.org/conda-forge/noarch/font-ttf-ubuntu-0.83-h77eed37_4.conda
+  url: https://conda.anaconda.org/conda-forge/noarch/font-ttf-ubuntu-0.83-hc364b38_5.conda
   hash:
-    md5: 1df978a6efeb98fa80b96f2860b9b280
-    sha256: a7384ac883b1acf492fd1aef27431f0f1a647bbb8b5709a1bfab11b0a765f5e5
+    md5: 5862a30e4e5482c0dde91d3bdac744fb
+    sha256: 33cb97bfd0dbadf3070705a679e8efb82ab9c73cd9a8ddbf62156f76ec08b7f0
   category: notebooks
   optional: true
 - name: font-ttf-ubuntu
@@ -14630,10 +14690,10 @@ package:
   manager: conda
   platform: linux-aarch64
   dependencies: {}
-  url: https://conda.anaconda.org/conda-forge/noarch/font-ttf-ubuntu-0.83-h77eed37_4.conda
+  url: https://conda.anaconda.org/conda-forge/noarch/font-ttf-ubuntu-0.83-hc364b38_5.conda
   hash:
-    md5: 1df978a6efeb98fa80b96f2860b9b280
-    sha256: a7384ac883b1acf492fd1aef27431f0f1a647bbb8b5709a1bfab11b0a765f5e5
+    md5: 5862a30e4e5482c0dde91d3bdac744fb
+    sha256: 33cb97bfd0dbadf3070705a679e8efb82ab9c73cd9a8ddbf62156f76ec08b7f0
   category: notebooks
   optional: true
 - name: font-ttf-ubuntu
@@ -14641,10 +14701,10 @@ package:
   manager: conda
   platform: win-64
   dependencies: {}
-  url: https://conda.anaconda.org/conda-forge/noarch/font-ttf-ubuntu-0.83-h77eed37_4.conda
+  url: https://conda.anaconda.org/conda-forge/noarch/font-ttf-ubuntu-0.83-hc364b38_5.conda
   hash:
-    md5: 1df978a6efeb98fa80b96f2860b9b280
-    sha256: a7384ac883b1acf492fd1aef27431f0f1a647bbb8b5709a1bfab11b0a765f5e5
+    md5: 5862a30e4e5482c0dde91d3bdac744fb
+    sha256: 33cb97bfd0dbadf3070705a679e8efb82ab9c73cd9a8ddbf62156f76ec08b7f0
   category: notebooks
   optional: true
 - name: fontconfig
@@ -14704,10 +14764,10 @@ package:
   platform: linux-64
   dependencies:
     fonts-conda-forge: ''
-  url: https://conda.anaconda.org/conda-forge/noarch/fonts-conda-ecosystem-1-0.tar.bz2
+  url: https://conda.anaconda.org/conda-forge/noarch/fonts-conda-ecosystem-1-hc364b38_1.conda
   hash:
-    md5: fee5683a3f04bd15cbd8318b096a27ab
-    sha256: a997f2f1921bb9c9d76e6fa2f6b408b7fa549edd349a77639c9fe7a23ea93e61
+    md5: d2a1539c946956e8ec5a89ca0f540929
+    sha256: aa5f6319258060c80b5f2670ff204b1faf956a990bdf5fe8b1e7b1be49e928d6
   category: notebooks
   optional: true
 - name: fonts-conda-ecosystem
@@ -14716,10 +14776,10 @@ package:
   platform: linux-aarch64
   dependencies:
     fonts-conda-forge: ''
-  url: https://conda.anaconda.org/conda-forge/noarch/fonts-conda-ecosystem-1-0.tar.bz2
+  url: https://conda.anaconda.org/conda-forge/noarch/fonts-conda-ecosystem-1-hc364b38_1.conda
   hash:
-    md5: fee5683a3f04bd15cbd8318b096a27ab
-    sha256: a997f2f1921bb9c9d76e6fa2f6b408b7fa549edd349a77639c9fe7a23ea93e61
+    md5: d2a1539c946956e8ec5a89ca0f540929
+    sha256: aa5f6319258060c80b5f2670ff204b1faf956a990bdf5fe8b1e7b1be49e928d6
   category: notebooks
   optional: true
 - name: fonts-conda-ecosystem
@@ -14728,10 +14788,10 @@ package:
   platform: win-64
   dependencies:
     fonts-conda-forge: ''
-  url: https://conda.anaconda.org/conda-forge/noarch/fonts-conda-ecosystem-1-0.tar.bz2
+  url: https://conda.anaconda.org/conda-forge/noarch/fonts-conda-ecosystem-1-hc364b38_1.conda
   hash:
-    md5: fee5683a3f04bd15cbd8318b096a27ab
-    sha256: a997f2f1921bb9c9d76e6fa2f6b408b7fa549edd349a77639c9fe7a23ea93e61
+    md5: d2a1539c946956e8ec5a89ca0f540929
+    sha256: aa5f6319258060c80b5f2670ff204b1faf956a990bdf5fe8b1e7b1be49e928d6
   category: notebooks
   optional: true
 - name: fonts-conda-forge
@@ -33422,7 +33482,7 @@ package:
   category: notebooks
   optional: true
 - name: libvulkan-loader
-  version: 1.4.363.0
+  version: 1.4.370.0
   manager: conda
   platform: linux-64
   dependencies:
@@ -33431,14 +33491,14 @@ package:
     libstdcxx: '>=15'
     xorg-libx11: '>=1.8.14,<2.0a0'
     xorg-libxrandr: '>=1.5.5,<2.0a0'
-  url: https://conda.anaconda.org/conda-forge/linux-64/libvulkan-loader-1.4.363.0-h0e34353_0.conda
+  url: https://conda.anaconda.org/conda-forge/linux-64/libvulkan-loader-1.4.370.0-h0e34353_0.conda
   hash:
-    md5: 0ec0152fd393f4a4c19610e378abcd46
-    sha256: 3d15bb590ffb7ee6fdf9cd68333879312c53fbbd0e0780406aee2c0cea4e6fa2
+    md5: e93959f6709a4aafcffacd9b0b1154e0
+    sha256: ee9fe5ffbdf8df7bac46b1ea8975595ccbc75a8c58fb851948b8fd32a1321dbc
   category: notebooks
   optional: true
 - name: libvulkan-loader
-  version: 1.4.363.0
+  version: 1.4.370.0
   manager: conda
   platform: linux-aarch64
   dependencies:
@@ -33446,24 +33506,24 @@ package:
     libstdcxx: '>=15'
     xorg-libx11: '>=1.8.14,<2.0a0'
     xorg-libxrandr: '>=1.5.5,<2.0a0'
-  url: https://conda.anaconda.org/conda-forge/linux-aarch64/libvulkan-loader-1.4.363.0-h1a77ef7_0.conda
+  url: https://conda.anaconda.org/conda-forge/linux-aarch64/libvulkan-loader-1.4.370.0-h1a77ef7_0.conda
   hash:
-    md5: ff13e4fc12d948ec6bf0c31a6ee129ed
-    sha256: 0258993453280e6571d266185a82dcca9ec36025c4f4bbf9ee7809f91c159704
+    md5: 23cbaa7709044e9db77657f081755aa6
+    sha256: 19f076e3dda59ec800b1d33d62d8357df9b3fbfc3ad7ede202b253aa8489731a
   category: notebooks
   optional: true
 - name: libvulkan-loader
-  version: 1.4.363.0
+  version: 1.4.370.0
   manager: conda
   platform: win-64
   dependencies:
     ucrt: '>=10.0.20348.0'
     vc: '>=14.3,<15'
     vc14_runtime: '>=14.44.35211'
-  url: https://conda.anaconda.org/conda-forge/win-64/libvulkan-loader-1.4.363.0-h477610d_0.conda
+  url: https://conda.anaconda.org/conda-forge/win-64/libvulkan-loader-1.4.370.0-h18f690b_0.conda
   hash:
-    md5: e30f21a957e9dc31f47d592830062fb9
-    sha256: 058eff01ef821a297f1c4c418890c652f91cd7e10f7a422a3fe09d8c57de97ee
+    md5: bd1fd9adee0b00d8620eaf27f2cefecc
+    sha256: 503da8e6434bdc0a421fef40a343cf776ad53713089a4d3c9f95a875730ce9bf
   category: notebooks
   optional: true
 - name: libwebp-base
@@ -34693,123 +34753,123 @@ package:
   category: notebooks
   optional: true
 - name: linkify-it-py
-  version: 2.2.1
+  version: 2.2.2
   manager: conda
   platform: linux-64
   dependencies:
     python: '>=3.10'
-  url: https://files.pythonhosted.org/packages/1f/83/e125b3abf61031699c393be8209a4f6aeda3e165d95bf50b52a3ba9e9118/linkify_it_py-2.2.1-py3-none-any.whl
+  url: https://files.pythonhosted.org/packages/31/9f/944a9eba0883a252ff71f5dcface420ceb0037d5394b51740e3c2d7ca96f/linkify_it_py-2.2.2-py3-none-any.whl
   hash:
-    md5: d5ca4b5c813c312293564658bcff94b1
-    sha256: ad74eb256c2a9512b08a6996607ab18f572a77b0b1b8ca89a39325be6d2a7be7
+    md5: cfd865727e76c16de606eea2bd82c797
+    sha256: 224df954e0a9409b6ec36ce0968edb9c1c882e1ba76ba0523b29065d5bedc3cd
   category: ci
   optional: true
 - name: linkify-it-py
-  version: 2.2.1
+  version: 2.2.2
   manager: conda
   platform: linux-64
   dependencies:
     python: '>=3.10'
-  url: https://files.pythonhosted.org/packages/1f/83/e125b3abf61031699c393be8209a4f6aeda3e165d95bf50b52a3ba9e9118/linkify_it_py-2.2.1-py3-none-any.whl
+  url: https://files.pythonhosted.org/packages/31/9f/944a9eba0883a252ff71f5dcface420ceb0037d5394b51740e3c2d7ca96f/linkify_it_py-2.2.2-py3-none-any.whl
   hash:
-    md5: d5ca4b5c813c312293564658bcff94b1
-    sha256: ad74eb256c2a9512b08a6996607ab18f572a77b0b1b8ca89a39325be6d2a7be7
+    md5: cfd865727e76c16de606eea2bd82c797
+    sha256: 224df954e0a9409b6ec36ce0968edb9c1c882e1ba76ba0523b29065d5bedc3cd
   category: notebooks
   optional: true
 - name: linkify-it-py
-  version: 2.2.1
+  version: 2.2.2
   manager: conda
   platform: linux-aarch64
   dependencies:
     python: '>=3.10'
-  url: https://files.pythonhosted.org/packages/1f/83/e125b3abf61031699c393be8209a4f6aeda3e165d95bf50b52a3ba9e9118/linkify_it_py-2.2.1-py3-none-any.whl
+  url: https://files.pythonhosted.org/packages/31/9f/944a9eba0883a252ff71f5dcface420ceb0037d5394b51740e3c2d7ca96f/linkify_it_py-2.2.2-py3-none-any.whl
   hash:
-    md5: d5ca4b5c813c312293564658bcff94b1
-    sha256: ad74eb256c2a9512b08a6996607ab18f572a77b0b1b8ca89a39325be6d2a7be7
+    md5: cfd865727e76c16de606eea2bd82c797
+    sha256: 224df954e0a9409b6ec36ce0968edb9c1c882e1ba76ba0523b29065d5bedc3cd
   category: ci
   optional: true
 - name: linkify-it-py
-  version: 2.2.1
+  version: 2.2.2
   manager: conda
   platform: linux-aarch64
   dependencies:
     python: '>=3.10'
-  url: https://files.pythonhosted.org/packages/1f/83/e125b3abf61031699c393be8209a4f6aeda3e165d95bf50b52a3ba9e9118/linkify_it_py-2.2.1-py3-none-any.whl
+  url: https://files.pythonhosted.org/packages/31/9f/944a9eba0883a252ff71f5dcface420ceb0037d5394b51740e3c2d7ca96f/linkify_it_py-2.2.2-py3-none-any.whl
   hash:
-    md5: d5ca4b5c813c312293564658bcff94b1
-    sha256: ad74eb256c2a9512b08a6996607ab18f572a77b0b1b8ca89a39325be6d2a7be7
+    md5: cfd865727e76c16de606eea2bd82c797
+    sha256: 224df954e0a9409b6ec36ce0968edb9c1c882e1ba76ba0523b29065d5bedc3cd
   category: notebooks
   optional: true
 - name: linkify-it-py
-  version: 2.2.1
+  version: 2.2.2
   manager: conda
   platform: osx-64
   dependencies:
     python: '>=3.10'
-  url: https://files.pythonhosted.org/packages/1f/83/e125b3abf61031699c393be8209a4f6aeda3e165d95bf50b52a3ba9e9118/linkify_it_py-2.2.1-py3-none-any.whl
+  url: https://files.pythonhosted.org/packages/31/9f/944a9eba0883a252ff71f5dcface420ceb0037d5394b51740e3c2d7ca96f/linkify_it_py-2.2.2-py3-none-any.whl
   hash:
-    md5: d5ca4b5c813c312293564658bcff94b1
-    sha256: ad74eb256c2a9512b08a6996607ab18f572a77b0b1b8ca89a39325be6d2a7be7
+    md5: cfd865727e76c16de606eea2bd82c797
+    sha256: 224df954e0a9409b6ec36ce0968edb9c1c882e1ba76ba0523b29065d5bedc3cd
   category: ci
   optional: true
 - name: linkify-it-py
-  version: 2.2.1
+  version: 2.2.2
   manager: conda
   platform: osx-64
   dependencies:
     python: '>=3.10'
-  url: https://files.pythonhosted.org/packages/1f/83/e125b3abf61031699c393be8209a4f6aeda3e165d95bf50b52a3ba9e9118/linkify_it_py-2.2.1-py3-none-any.whl
+  url: https://files.pythonhosted.org/packages/31/9f/944a9eba0883a252ff71f5dcface420ceb0037d5394b51740e3c2d7ca96f/linkify_it_py-2.2.2-py3-none-any.whl
   hash:
-    md5: d5ca4b5c813c312293564658bcff94b1
-    sha256: ad74eb256c2a9512b08a6996607ab18f572a77b0b1b8ca89a39325be6d2a7be7
+    md5: cfd865727e76c16de606eea2bd82c797
+    sha256: 224df954e0a9409b6ec36ce0968edb9c1c882e1ba76ba0523b29065d5bedc3cd
   category: notebooks
   optional: true
 - name: linkify-it-py
-  version: 2.2.1
+  version: 2.2.2
   manager: conda
   platform: osx-arm64
   dependencies:
     python: '>=3.10'
-  url: https://files.pythonhosted.org/packages/1f/83/e125b3abf61031699c393be8209a4f6aeda3e165d95bf50b52a3ba9e9118/linkify_it_py-2.2.1-py3-none-any.whl
+  url: https://files.pythonhosted.org/packages/31/9f/944a9eba0883a252ff71f5dcface420ceb0037d5394b51740e3c2d7ca96f/linkify_it_py-2.2.2-py3-none-any.whl
   hash:
-    md5: d5ca4b5c813c312293564658bcff94b1
-    sha256: ad74eb256c2a9512b08a6996607ab18f572a77b0b1b8ca89a39325be6d2a7be7
+    md5: cfd865727e76c16de606eea2bd82c797
+    sha256: 224df954e0a9409b6ec36ce0968edb9c1c882e1ba76ba0523b29065d5bedc3cd
   category: ci
   optional: true
 - name: linkify-it-py
-  version: 2.2.1
+  version: 2.2.2
   manager: conda
   platform: osx-arm64
   dependencies:
     python: '>=3.10'
-  url: https://files.pythonhosted.org/packages/1f/83/e125b3abf61031699c393be8209a4f6aeda3e165d95bf50b52a3ba9e9118/linkify_it_py-2.2.1-py3-none-any.whl
+  url: https://files.pythonhosted.org/packages/31/9f/944a9eba0883a252ff71f5dcface420ceb0037d5394b51740e3c2d7ca96f/linkify_it_py-2.2.2-py3-none-any.whl
   hash:
-    md5: d5ca4b5c813c312293564658bcff94b1
-    sha256: ad74eb256c2a9512b08a6996607ab18f572a77b0b1b8ca89a39325be6d2a7be7
+    md5: cfd865727e76c16de606eea2bd82c797
+    sha256: 224df954e0a9409b6ec36ce0968edb9c1c882e1ba76ba0523b29065d5bedc3cd
   category: notebooks
   optional: true
 - name: linkify-it-py
-  version: 2.2.1
+  version: 2.2.2
   manager: conda
   platform: win-64
   dependencies:
     python: '>=3.10'
-  url: https://files.pythonhosted.org/packages/1f/83/e125b3abf61031699c393be8209a4f6aeda3e165d95bf50b52a3ba9e9118/linkify_it_py-2.2.1-py3-none-any.whl
+  url: https://files.pythonhosted.org/packages/31/9f/944a9eba0883a252ff71f5dcface420ceb0037d5394b51740e3c2d7ca96f/linkify_it_py-2.2.2-py3-none-any.whl
   hash:
-    md5: d5ca4b5c813c312293564658bcff94b1
-    sha256: ad74eb256c2a9512b08a6996607ab18f572a77b0b1b8ca89a39325be6d2a7be7
+    md5: cfd865727e76c16de606eea2bd82c797
+    sha256: 224df954e0a9409b6ec36ce0968edb9c1c882e1ba76ba0523b29065d5bedc3cd
   category: ci
   optional: true
 - name: linkify-it-py
-  version: 2.2.1
+  version: 2.2.2
   manager: conda
   platform: win-64
   dependencies:
     python: '>=3.10'
-  url: https://files.pythonhosted.org/packages/1f/83/e125b3abf61031699c393be8209a4f6aeda3e165d95bf50b52a3ba9e9118/linkify_it_py-2.2.1-py3-none-any.whl
+  url: https://files.pythonhosted.org/packages/31/9f/944a9eba0883a252ff71f5dcface420ceb0037d5394b51740e3c2d7ca96f/linkify_it_py-2.2.2-py3-none-any.whl
   hash:
-    md5: d5ca4b5c813c312293564658bcff94b1
-    sha256: ad74eb256c2a9512b08a6996607ab18f572a77b0b1b8ca89a39325be6d2a7be7
+    md5: cfd865727e76c16de606eea2bd82c797
+    sha256: 224df954e0a9409b6ec36ce0968edb9c1c882e1ba76ba0523b29065d5bedc3cd
   category: notebooks
   optional: true
 - name: llvm-openmp
@@ -36436,133 +36496,133 @@ package:
   category: notebooks
   optional: true
 - name: mdit-py-plugins
-  version: 0.7.0
+  version: 0.8.0
   manager: conda
   platform: linux-64
   dependencies:
     markdown-it-py: <5.0.0,>=3.0.0
     python: '>=3.10'
-  url: https://files.pythonhosted.org/packages/4d/d3/d07e61326f150944ead0da9d0b39fb20d7fa367bbc951b10fca6bb1c7382/mdit_py_plugins-0.7.0-py3-none-any.whl
+  url: https://files.pythonhosted.org/packages/14/48/4e237c2bdf843b527a6f5ef23681974335ff92653b5729290d9d44539916/mdit_py_plugins-0.8.0-py3-none-any.whl
   hash:
-    md5: 0c8412ca139287c343f072cb81ae6d3d
-    sha256: 7f8e30403f3dd8bfe3afcdcbc6e61066d3f2e714167507b9c26eb385ec399353
+    md5: c4115bbd1261bd74b67064c74029d529
+    sha256: f8a0ef23a46fd7f647512f9df77b66aefeabd9909ac0fa384ccfa5619c06f31d
   category: ci
   optional: true
 - name: mdit-py-plugins
-  version: 0.7.0
+  version: 0.8.0
   manager: conda
   platform: linux-64
   dependencies:
     markdown-it-py: <5.0.0,>=3.0.0
     python: '>=3.10'
-  url: https://files.pythonhosted.org/packages/4d/d3/d07e61326f150944ead0da9d0b39fb20d7fa367bbc951b10fca6bb1c7382/mdit_py_plugins-0.7.0-py3-none-any.whl
+  url: https://files.pythonhosted.org/packages/14/48/4e237c2bdf843b527a6f5ef23681974335ff92653b5729290d9d44539916/mdit_py_plugins-0.8.0-py3-none-any.whl
   hash:
-    md5: 0c8412ca139287c343f072cb81ae6d3d
-    sha256: 7f8e30403f3dd8bfe3afcdcbc6e61066d3f2e714167507b9c26eb385ec399353
+    md5: c4115bbd1261bd74b67064c74029d529
+    sha256: f8a0ef23a46fd7f647512f9df77b66aefeabd9909ac0fa384ccfa5619c06f31d
   category: notebooks
   optional: true
 - name: mdit-py-plugins
-  version: 0.7.0
+  version: 0.8.0
   manager: conda
   platform: linux-aarch64
   dependencies:
     markdown-it-py: <5.0.0,>=3.0.0
     python: '>=3.10'
-  url: https://files.pythonhosted.org/packages/4d/d3/d07e61326f150944ead0da9d0b39fb20d7fa367bbc951b10fca6bb1c7382/mdit_py_plugins-0.7.0-py3-none-any.whl
+  url: https://files.pythonhosted.org/packages/14/48/4e237c2bdf843b527a6f5ef23681974335ff92653b5729290d9d44539916/mdit_py_plugins-0.8.0-py3-none-any.whl
   hash:
-    md5: 0c8412ca139287c343f072cb81ae6d3d
-    sha256: 7f8e30403f3dd8bfe3afcdcbc6e61066d3f2e714167507b9c26eb385ec399353
+    md5: c4115bbd1261bd74b67064c74029d529
+    sha256: f8a0ef23a46fd7f647512f9df77b66aefeabd9909ac0fa384ccfa5619c06f31d
   category: ci
   optional: true
 - name: mdit-py-plugins
-  version: 0.7.0
+  version: 0.8.0
   manager: conda
   platform: linux-aarch64
   dependencies:
     markdown-it-py: <5.0.0,>=3.0.0
     python: '>=3.10'
-  url: https://files.pythonhosted.org/packages/4d/d3/d07e61326f150944ead0da9d0b39fb20d7fa367bbc951b10fca6bb1c7382/mdit_py_plugins-0.7.0-py3-none-any.whl
+  url: https://files.pythonhosted.org/packages/14/48/4e237c2bdf843b527a6f5ef23681974335ff92653b5729290d9d44539916/mdit_py_plugins-0.8.0-py3-none-any.whl
   hash:
-    md5: 0c8412ca139287c343f072cb81ae6d3d
-    sha256: 7f8e30403f3dd8bfe3afcdcbc6e61066d3f2e714167507b9c26eb385ec399353
+    md5: c4115bbd1261bd74b67064c74029d529
+    sha256: f8a0ef23a46fd7f647512f9df77b66aefeabd9909ac0fa384ccfa5619c06f31d
   category: notebooks
   optional: true
 - name: mdit-py-plugins
-  version: 0.7.0
+  version: 0.8.0
   manager: conda
   platform: osx-64
   dependencies:
     markdown-it-py: <5.0.0,>=3.0.0
     python: '>=3.10'
-  url: https://files.pythonhosted.org/packages/4d/d3/d07e61326f150944ead0da9d0b39fb20d7fa367bbc951b10fca6bb1c7382/mdit_py_plugins-0.7.0-py3-none-any.whl
+  url: https://files.pythonhosted.org/packages/14/48/4e237c2bdf843b527a6f5ef23681974335ff92653b5729290d9d44539916/mdit_py_plugins-0.8.0-py3-none-any.whl
   hash:
-    md5: 0c8412ca139287c343f072cb81ae6d3d
-    sha256: 7f8e30403f3dd8bfe3afcdcbc6e61066d3f2e714167507b9c26eb385ec399353
+    md5: c4115bbd1261bd74b67064c74029d529
+    sha256: f8a0ef23a46fd7f647512f9df77b66aefeabd9909ac0fa384ccfa5619c06f31d
   category: ci
   optional: true
 - name: mdit-py-plugins
-  version: 0.7.0
+  version: 0.8.0
   manager: conda
   platform: osx-64
   dependencies:
     markdown-it-py: <5.0.0,>=3.0.0
     python: '>=3.10'
-  url: https://files.pythonhosted.org/packages/4d/d3/d07e61326f150944ead0da9d0b39fb20d7fa367bbc951b10fca6bb1c7382/mdit_py_plugins-0.7.0-py3-none-any.whl
+  url: https://files.pythonhosted.org/packages/14/48/4e237c2bdf843b527a6f5ef23681974335ff92653b5729290d9d44539916/mdit_py_plugins-0.8.0-py3-none-any.whl
   hash:
-    md5: 0c8412ca139287c343f072cb81ae6d3d
-    sha256: 7f8e30403f3dd8bfe3afcdcbc6e61066d3f2e714167507b9c26eb385ec399353
+    md5: c4115bbd1261bd74b67064c74029d529
+    sha256: f8a0ef23a46fd7f647512f9df77b66aefeabd9909ac0fa384ccfa5619c06f31d
   category: notebooks
   optional: true
 - name: mdit-py-plugins
-  version: 0.7.0
+  version: 0.8.0
   manager: conda
   platform: osx-arm64
   dependencies:
     markdown-it-py: <5.0.0,>=3.0.0
     python: '>=3.10'
-  url: https://files.pythonhosted.org/packages/4d/d3/d07e61326f150944ead0da9d0b39fb20d7fa367bbc951b10fca6bb1c7382/mdit_py_plugins-0.7.0-py3-none-any.whl
+  url: https://files.pythonhosted.org/packages/14/48/4e237c2bdf843b527a6f5ef23681974335ff92653b5729290d9d44539916/mdit_py_plugins-0.8.0-py3-none-any.whl
   hash:
-    md5: 0c8412ca139287c343f072cb81ae6d3d
-    sha256: 7f8e30403f3dd8bfe3afcdcbc6e61066d3f2e714167507b9c26eb385ec399353
+    md5: c4115bbd1261bd74b67064c74029d529
+    sha256: f8a0ef23a46fd7f647512f9df77b66aefeabd9909ac0fa384ccfa5619c06f31d
   category: ci
   optional: true
 - name: mdit-py-plugins
-  version: 0.7.0
+  version: 0.8.0
   manager: conda
   platform: osx-arm64
   dependencies:
     markdown-it-py: <5.0.0,>=3.0.0
     python: '>=3.10'
-  url: https://files.pythonhosted.org/packages/4d/d3/d07e61326f150944ead0da9d0b39fb20d7fa367bbc951b10fca6bb1c7382/mdit_py_plugins-0.7.0-py3-none-any.whl
+  url: https://files.pythonhosted.org/packages/14/48/4e237c2bdf843b527a6f5ef23681974335ff92653b5729290d9d44539916/mdit_py_plugins-0.8.0-py3-none-any.whl
   hash:
-    md5: 0c8412ca139287c343f072cb81ae6d3d
-    sha256: 7f8e30403f3dd8bfe3afcdcbc6e61066d3f2e714167507b9c26eb385ec399353
+    md5: c4115bbd1261bd74b67064c74029d529
+    sha256: f8a0ef23a46fd7f647512f9df77b66aefeabd9909ac0fa384ccfa5619c06f31d
   category: notebooks
   optional: true
 - name: mdit-py-plugins
-  version: 0.7.0
+  version: 0.8.0
   manager: conda
   platform: win-64
   dependencies:
     markdown-it-py: <5.0.0,>=3.0.0
     python: '>=3.10'
-  url: https://files.pythonhosted.org/packages/4d/d3/d07e61326f150944ead0da9d0b39fb20d7fa367bbc951b10fca6bb1c7382/mdit_py_plugins-0.7.0-py3-none-any.whl
+  url: https://files.pythonhosted.org/packages/14/48/4e237c2bdf843b527a6f5ef23681974335ff92653b5729290d9d44539916/mdit_py_plugins-0.8.0-py3-none-any.whl
   hash:
-    md5: 0c8412ca139287c343f072cb81ae6d3d
-    sha256: 7f8e30403f3dd8bfe3afcdcbc6e61066d3f2e714167507b9c26eb385ec399353
+    md5: c4115bbd1261bd74b67064c74029d529
+    sha256: f8a0ef23a46fd7f647512f9df77b66aefeabd9909ac0fa384ccfa5619c06f31d
   category: ci
   optional: true
 - name: mdit-py-plugins
-  version: 0.7.0
+  version: 0.8.0
   manager: conda
   platform: win-64
   dependencies:
     markdown-it-py: <5.0.0,>=3.0.0
     python: '>=3.10'
-  url: https://files.pythonhosted.org/packages/4d/d3/d07e61326f150944ead0da9d0b39fb20d7fa367bbc951b10fca6bb1c7382/mdit_py_plugins-0.7.0-py3-none-any.whl
+  url: https://files.pythonhosted.org/packages/14/48/4e237c2bdf843b527a6f5ef23681974335ff92653b5729290d9d44539916/mdit_py_plugins-0.8.0-py3-none-any.whl
   hash:
-    md5: 0c8412ca139287c343f072cb81ae6d3d
-    sha256: 7f8e30403f3dd8bfe3afcdcbc6e61066d3f2e714167507b9c26eb385ec399353
+    md5: c4115bbd1261bd74b67064c74029d529
+    sha256: f8a0ef23a46fd7f647512f9df77b66aefeabd9909ac0fa384ccfa5619c06f31d
   category: notebooks
   optional: true
 - name: mdurl
@@ -40794,6 +40854,71 @@ package:
     sha256: 13c7ba058b6e151468111235218158083b9e867738e66a5afb96096c5c123348
   category: notebooks
   optional: true
+- name: openpyxl
+  version: 3.2.0b1
+  manager: conda
+  platform: linux-64
+  dependencies:
+    et_xmlfile: ''
+    python: '>=3.7'
+  url: https://files.pythonhosted.org/packages/e2/5e/1fe4ea74f5c0afc681cbb1f34836fa251280c5aa3012dc803f6aac1382d6/openpyxl-3.2.0b1-py2.py3-none-any.whl
+  hash:
+    md5: ae7adfa1ea9ffe2ceae5d6f5151645f0
+    sha256: c9c32c7304ad9de30aa6632dd9836469fce0338e91f3e7875a1395f9163a3eec
+  category: notebooks
+  optional: true
+- name: openpyxl
+  version: 3.2.0b1
+  manager: conda
+  platform: linux-aarch64
+  dependencies:
+    et_xmlfile: ''
+    python: '>=3.7'
+  url: https://files.pythonhosted.org/packages/e2/5e/1fe4ea74f5c0afc681cbb1f34836fa251280c5aa3012dc803f6aac1382d6/openpyxl-3.2.0b1-py2.py3-none-any.whl
+  hash:
+    md5: ae7adfa1ea9ffe2ceae5d6f5151645f0
+    sha256: c9c32c7304ad9de30aa6632dd9836469fce0338e91f3e7875a1395f9163a3eec
+  category: notebooks
+  optional: true
+- name: openpyxl
+  version: 3.2.0b1
+  manager: conda
+  platform: osx-64
+  dependencies:
+    et_xmlfile: ''
+    python: '>=3.7'
+  url: https://files.pythonhosted.org/packages/e2/5e/1fe4ea74f5c0afc681cbb1f34836fa251280c5aa3012dc803f6aac1382d6/openpyxl-3.2.0b1-py2.py3-none-any.whl
+  hash:
+    md5: ae7adfa1ea9ffe2ceae5d6f5151645f0
+    sha256: c9c32c7304ad9de30aa6632dd9836469fce0338e91f3e7875a1395f9163a3eec
+  category: notebooks
+  optional: true
+- name: openpyxl
+  version: 3.2.0b1
+  manager: conda
+  platform: osx-arm64
+  dependencies:
+    et_xmlfile: ''
+    python: '>=3.7'
+  url: https://files.pythonhosted.org/packages/e2/5e/1fe4ea74f5c0afc681cbb1f34836fa251280c5aa3012dc803f6aac1382d6/openpyxl-3.2.0b1-py2.py3-none-any.whl
+  hash:
+    md5: ae7adfa1ea9ffe2ceae5d6f5151645f0
+    sha256: c9c32c7304ad9de30aa6632dd9836469fce0338e91f3e7875a1395f9163a3eec
+  category: notebooks
+  optional: true
+- name: openpyxl
+  version: 3.2.0b1
+  manager: conda
+  platform: win-64
+  dependencies:
+    et_xmlfile: ''
+    python: '>=3.7'
+  url: https://files.pythonhosted.org/packages/e2/5e/1fe4ea74f5c0afc681cbb1f34836fa251280c5aa3012dc803f6aac1382d6/openpyxl-3.2.0b1-py2.py3-none-any.whl
+  hash:
+    md5: ae7adfa1ea9ffe2ceae5d6f5151645f0
+    sha256: c9c32c7304ad9de30aa6632dd9836469fce0338e91f3e7875a1395f9163a3eec
+  category: notebooks
+  optional: true
 - name: openssl
   version: 3.6.5
   manager: conda
@@ -41990,63 +42115,63 @@ package:
   category: notebooks
   optional: true
 - name: param
-  version: 2.6.0b1
+  version: 2.6.0rc0
   manager: conda
   platform: linux-64
   dependencies:
     python: '>=3.11'
-  url: https://files.pythonhosted.org/packages/6b/05/cf0c4764c75b853ce256a67dea5dc1d62d04e13a6caed1d86536a9b7f92b/param-2.6.0b1-py3-none-any.whl
+  url: https://files.pythonhosted.org/packages/85/65/6901abea09692538649e8a15f047b9d2a4c2ae95ffc66b2aa18b3b512881/param-2.6.0rc0-py3-none-any.whl
   hash:
-    md5: 9eaf54d0ca499a9e2f76810d8be96010
-    sha256: 10fb5bdc445ad32260df2acdd963f722ca6d6ea7dde4af793edd69e9565dbc94
+    md5: 5177723708fd3f6a23b4d6b813ab7b91
+    sha256: 737ef3d1efde1c12deb2022ab5e7a4ef4e8cb792a92ec7d0530bc6dabe8cf9f0
   category: notebooks
   optional: true
 - name: param
-  version: 2.6.0b1
+  version: 2.6.0rc0
   manager: conda
   platform: linux-aarch64
   dependencies:
     python: '>=3.11'
-  url: https://files.pythonhosted.org/packages/6b/05/cf0c4764c75b853ce256a67dea5dc1d62d04e13a6caed1d86536a9b7f92b/param-2.6.0b1-py3-none-any.whl
+  url: https://files.pythonhosted.org/packages/85/65/6901abea09692538649e8a15f047b9d2a4c2ae95ffc66b2aa18b3b512881/param-2.6.0rc0-py3-none-any.whl
   hash:
-    md5: 9eaf54d0ca499a9e2f76810d8be96010
-    sha256: 10fb5bdc445ad32260df2acdd963f722ca6d6ea7dde4af793edd69e9565dbc94
+    md5: 5177723708fd3f6a23b4d6b813ab7b91
+    sha256: 737ef3d1efde1c12deb2022ab5e7a4ef4e8cb792a92ec7d0530bc6dabe8cf9f0
   category: notebooks
   optional: true
 - name: param
-  version: 2.6.0b1
+  version: 2.6.0rc0
   manager: conda
   platform: osx-64
   dependencies:
     python: '>=3.11'
-  url: https://files.pythonhosted.org/packages/6b/05/cf0c4764c75b853ce256a67dea5dc1d62d04e13a6caed1d86536a9b7f92b/param-2.6.0b1-py3-none-any.whl
+  url: https://files.pythonhosted.org/packages/85/65/6901abea09692538649e8a15f047b9d2a4c2ae95ffc66b2aa18b3b512881/param-2.6.0rc0-py3-none-any.whl
   hash:
-    md5: 9eaf54d0ca499a9e2f76810d8be96010
-    sha256: 10fb5bdc445ad32260df2acdd963f722ca6d6ea7dde4af793edd69e9565dbc94
+    md5: 5177723708fd3f6a23b4d6b813ab7b91
+    sha256: 737ef3d1efde1c12deb2022ab5e7a4ef4e8cb792a92ec7d0530bc6dabe8cf9f0
   category: notebooks
   optional: true
 - name: param
-  version: 2.6.0b1
+  version: 2.6.0rc0
   manager: conda
   platform: osx-arm64
   dependencies:
     python: '>=3.11'
-  url: https://files.pythonhosted.org/packages/6b/05/cf0c4764c75b853ce256a67dea5dc1d62d04e13a6caed1d86536a9b7f92b/param-2.6.0b1-py3-none-any.whl
+  url: https://files.pythonhosted.org/packages/85/65/6901abea09692538649e8a15f047b9d2a4c2ae95ffc66b2aa18b3b512881/param-2.6.0rc0-py3-none-any.whl
   hash:
-    md5: 9eaf54d0ca499a9e2f76810d8be96010
-    sha256: 10fb5bdc445ad32260df2acdd963f722ca6d6ea7dde4af793edd69e9565dbc94
+    md5: 5177723708fd3f6a23b4d6b813ab7b91
+    sha256: 737ef3d1efde1c12deb2022ab5e7a4ef4e8cb792a92ec7d0530bc6dabe8cf9f0
   category: notebooks
   optional: true
 - name: param
-  version: 2.6.0b1
+  version: 2.6.0rc0
   manager: conda
   platform: win-64
   dependencies:
     python: '>=3.11'
-  url: https://files.pythonhosted.org/packages/6b/05/cf0c4764c75b853ce256a67dea5dc1d62d04e13a6caed1d86536a9b7f92b/param-2.6.0b1-py3-none-any.whl
+  url: https://files.pythonhosted.org/packages/85/65/6901abea09692538649e8a15f047b9d2a4c2ae95ffc66b2aa18b3b512881/param-2.6.0rc0-py3-none-any.whl
   hash:
-    md5: 9eaf54d0ca499a9e2f76810d8be96010
-    sha256: 10fb5bdc445ad32260df2acdd963f722ca6d6ea7dde4af793edd69e9565dbc94
+    md5: 5177723708fd3f6a23b4d6b813ab7b91
+    sha256: 737ef3d1efde1c12deb2022ab5e7a4ef4e8cb792a92ec7d0530bc6dabe8cf9f0
   category: notebooks
   optional: true
 - name: parso
@@ -47183,123 +47308,123 @@ package:
   category: notebooks
   optional: true
 - name: pyparsing
-  version: 3.3.4rc1
+  version: 3.3.4
   manager: conda
   platform: linux-64
   dependencies:
     python: '>=3.9'
-  url: https://files.pythonhosted.org/packages/f1/fb/92a44b0e054557c4f1c93100463ec343d9f0ccefb21d9144255f2ecf47b2/pyparsing-3.3.4rc1-py3-none-any.whl
+  url: https://files.pythonhosted.org/packages/ec/8b/ce4d6756098c77d74e9a6d7c9c3f705d72c66f9e05f4af7a0305c6a2dbb3/pyparsing-3.3.4-py3-none-any.whl
   hash:
-    md5: 388f0d6571cda2513015888fa9dc39aa
-    sha256: 9017adb6a7d298ad8a4ec1e394dcf197b85089806b0bed0b9f6ae2ce833e532b
+    md5: 517ac99c00503fbcb8a2be228d1c30cf
+    sha256: 908d480b884e4c8418067f47abf4c4a90ac920b2b4e9436d6ca18080337b2dac
   category: ci
   optional: true
 - name: pyparsing
-  version: 3.3.4rc1
+  version: 3.3.4
   manager: conda
   platform: linux-64
   dependencies:
     python: '>=3.9'
-  url: https://files.pythonhosted.org/packages/f1/fb/92a44b0e054557c4f1c93100463ec343d9f0ccefb21d9144255f2ecf47b2/pyparsing-3.3.4rc1-py3-none-any.whl
+  url: https://files.pythonhosted.org/packages/ec/8b/ce4d6756098c77d74e9a6d7c9c3f705d72c66f9e05f4af7a0305c6a2dbb3/pyparsing-3.3.4-py3-none-any.whl
   hash:
-    md5: 388f0d6571cda2513015888fa9dc39aa
-    sha256: 9017adb6a7d298ad8a4ec1e394dcf197b85089806b0bed0b9f6ae2ce833e532b
+    md5: 517ac99c00503fbcb8a2be228d1c30cf
+    sha256: 908d480b884e4c8418067f47abf4c4a90ac920b2b4e9436d6ca18080337b2dac
   category: notebooks
   optional: true
 - name: pyparsing
-  version: 3.3.4rc1
+  version: 3.3.4
   manager: conda
   platform: linux-aarch64
   dependencies:
     python: '>=3.9'
-  url: https://files.pythonhosted.org/packages/f1/fb/92a44b0e054557c4f1c93100463ec343d9f0ccefb21d9144255f2ecf47b2/pyparsing-3.3.4rc1-py3-none-any.whl
+  url: https://files.pythonhosted.org/packages/ec/8b/ce4d6756098c77d74e9a6d7c9c3f705d72c66f9e05f4af7a0305c6a2dbb3/pyparsing-3.3.4-py3-none-any.whl
   hash:
-    md5: 388f0d6571cda2513015888fa9dc39aa
-    sha256: 9017adb6a7d298ad8a4ec1e394dcf197b85089806b0bed0b9f6ae2ce833e532b
+    md5: 517ac99c00503fbcb8a2be228d1c30cf
+    sha256: 908d480b884e4c8418067f47abf4c4a90ac920b2b4e9436d6ca18080337b2dac
   category: ci
   optional: true
 - name: pyparsing
-  version: 3.3.4rc1
+  version: 3.3.4
   manager: conda
   platform: linux-aarch64
   dependencies:
     python: '>=3.9'
-  url: https://files.pythonhosted.org/packages/f1/fb/92a44b0e054557c4f1c93100463ec343d9f0ccefb21d9144255f2ecf47b2/pyparsing-3.3.4rc1-py3-none-any.whl
+  url: https://files.pythonhosted.org/packages/ec/8b/ce4d6756098c77d74e9a6d7c9c3f705d72c66f9e05f4af7a0305c6a2dbb3/pyparsing-3.3.4-py3-none-any.whl
   hash:
-    md5: 388f0d6571cda2513015888fa9dc39aa
-    sha256: 9017adb6a7d298ad8a4ec1e394dcf197b85089806b0bed0b9f6ae2ce833e532b
+    md5: 517ac99c00503fbcb8a2be228d1c30cf
+    sha256: 908d480b884e4c8418067f47abf4c4a90ac920b2b4e9436d6ca18080337b2dac
   category: notebooks
   optional: true
 - name: pyparsing
-  version: 3.3.4rc1
+  version: 3.3.4
   manager: conda
   platform: osx-64
   dependencies:
     python: '>=3.9'
-  url: https://files.pythonhosted.org/packages/f1/fb/92a44b0e054557c4f1c93100463ec343d9f0ccefb21d9144255f2ecf47b2/pyparsing-3.3.4rc1-py3-none-any.whl
+  url: https://files.pythonhosted.org/packages/ec/8b/ce4d6756098c77d74e9a6d7c9c3f705d72c66f9e05f4af7a0305c6a2dbb3/pyparsing-3.3.4-py3-none-any.whl
   hash:
-    md5: 388f0d6571cda2513015888fa9dc39aa
-    sha256: 9017adb6a7d298ad8a4ec1e394dcf197b85089806b0bed0b9f6ae2ce833e532b
+    md5: 517ac99c00503fbcb8a2be228d1c30cf
+    sha256: 908d480b884e4c8418067f47abf4c4a90ac920b2b4e9436d6ca18080337b2dac
   category: ci
   optional: true
 - name: pyparsing
-  version: 3.3.4rc1
+  version: 3.3.4
   manager: conda
   platform: osx-64
   dependencies:
     python: '>=3.9'
-  url: https://files.pythonhosted.org/packages/f1/fb/92a44b0e054557c4f1c93100463ec343d9f0ccefb21d9144255f2ecf47b2/pyparsing-3.3.4rc1-py3-none-any.whl
+  url: https://files.pythonhosted.org/packages/ec/8b/ce4d6756098c77d74e9a6d7c9c3f705d72c66f9e05f4af7a0305c6a2dbb3/pyparsing-3.3.4-py3-none-any.whl
   hash:
-    md5: 388f0d6571cda2513015888fa9dc39aa
-    sha256: 9017adb6a7d298ad8a4ec1e394dcf197b85089806b0bed0b9f6ae2ce833e532b
+    md5: 517ac99c00503fbcb8a2be228d1c30cf
+    sha256: 908d480b884e4c8418067f47abf4c4a90ac920b2b4e9436d6ca18080337b2dac
   category: notebooks
   optional: true
 - name: pyparsing
-  version: 3.3.4rc1
+  version: 3.3.4
   manager: conda
   platform: osx-arm64
   dependencies:
     python: '>=3.9'
-  url: https://files.pythonhosted.org/packages/f1/fb/92a44b0e054557c4f1c93100463ec343d9f0ccefb21d9144255f2ecf47b2/pyparsing-3.3.4rc1-py3-none-any.whl
+  url: https://files.pythonhosted.org/packages/ec/8b/ce4d6756098c77d74e9a6d7c9c3f705d72c66f9e05f4af7a0305c6a2dbb3/pyparsing-3.3.4-py3-none-any.whl
   hash:
-    md5: 388f0d6571cda2513015888fa9dc39aa
-    sha256: 9017adb6a7d298ad8a4ec1e394dcf197b85089806b0bed0b9f6ae2ce833e532b
+    md5: 517ac99c00503fbcb8a2be228d1c30cf
+    sha256: 908d480b884e4c8418067f47abf4c4a90ac920b2b4e9436d6ca18080337b2dac
   category: ci
   optional: true
 - name: pyparsing
-  version: 3.3.4rc1
+  version: 3.3.4
   manager: conda
   platform: osx-arm64
   dependencies:
     python: '>=3.9'
-  url: https://files.pythonhosted.org/packages/f1/fb/92a44b0e054557c4f1c93100463ec343d9f0ccefb21d9144255f2ecf47b2/pyparsing-3.3.4rc1-py3-none-any.whl
+  url: https://files.pythonhosted.org/packages/ec/8b/ce4d6756098c77d74e9a6d7c9c3f705d72c66f9e05f4af7a0305c6a2dbb3/pyparsing-3.3.4-py3-none-any.whl
   hash:
-    md5: 388f0d6571cda2513015888fa9dc39aa
-    sha256: 9017adb6a7d298ad8a4ec1e394dcf197b85089806b0bed0b9f6ae2ce833e532b
+    md5: 517ac99c00503fbcb8a2be228d1c30cf
+    sha256: 908d480b884e4c8418067f47abf4c4a90ac920b2b4e9436d6ca18080337b2dac
   category: notebooks
   optional: true
 - name: pyparsing
-  version: 3.3.4rc1
+  version: 3.3.4
   manager: conda
   platform: win-64
   dependencies:
     python: '>=3.9'
-  url: https://files.pythonhosted.org/packages/f1/fb/92a44b0e054557c4f1c93100463ec343d9f0ccefb21d9144255f2ecf47b2/pyparsing-3.3.4rc1-py3-none-any.whl
+  url: https://files.pythonhosted.org/packages/ec/8b/ce4d6756098c77d74e9a6d7c9c3f705d72c66f9e05f4af7a0305c6a2dbb3/pyparsing-3.3.4-py3-none-any.whl
   hash:
-    md5: 388f0d6571cda2513015888fa9dc39aa
-    sha256: 9017adb6a7d298ad8a4ec1e394dcf197b85089806b0bed0b9f6ae2ce833e532b
+    md5: 517ac99c00503fbcb8a2be228d1c30cf
+    sha256: 908d480b884e4c8418067f47abf4c4a90ac920b2b4e9436d6ca18080337b2dac
   category: ci
   optional: true
 - name: pyparsing
-  version: 3.3.4rc1
+  version: 3.3.4
   manager: conda
   platform: win-64
   dependencies:
     python: '>=3.9'
-  url: https://files.pythonhosted.org/packages/f1/fb/92a44b0e054557c4f1c93100463ec343d9f0ccefb21d9144255f2ecf47b2/pyparsing-3.3.4rc1-py3-none-any.whl
+  url: https://files.pythonhosted.org/packages/ec/8b/ce4d6756098c77d74e9a6d7c9c3f705d72c66f9e05f4af7a0305c6a2dbb3/pyparsing-3.3.4-py3-none-any.whl
   hash:
-    md5: 388f0d6571cda2513015888fa9dc39aa
-    sha256: 9017adb6a7d298ad8a4ec1e394dcf197b85089806b0bed0b9f6ae2ce833e532b
+    md5: 517ac99c00503fbcb8a2be228d1c30cf
+    sha256: 908d480b884e4c8418067f47abf4c4a90ac920b2b4e9436d6ca18080337b2dac
   category: notebooks
   optional: true
 - name: pyproj
@@ -53949,63 +54074,63 @@ package:
   category: notebooks
   optional: true
 - name: semver
-  version: 3.2.1
+  version: 3.2.2
   manager: conda
   platform: linux-64
   dependencies:
-    python: '>=3.10'
-  url: https://files.pythonhosted.org/packages/3f/13/2c23d0ff6afa5e70478bf372a5e2e6289aafb45d9719c4bdaaf5763d25c1/semver-3.2.1-py3-none-any.whl
+    python: '>=3.11'
+  url: https://files.pythonhosted.org/packages/6c/35/c8d60280dd7da801808b151cb31ed01a5058f835582ea097dedc51ef92c2/semver-3.2.2-py3-none-any.whl
   hash:
-    md5: a4267fecadaac1f2dafcf24c2a29e8b4
-    sha256: 51f2a9e3d7104549ee62a6e8951a9bcec81d4b9b99b4525b268ce2d42f137278
+    md5: 49fd6d02d13ce67fa7fa95c8c0d5125f
+    sha256: 7ae23e812c4c274ddc842d5a4283b24d0da11418c2957ffb0c29220c4c36012c
   category: ci
   optional: true
 - name: semver
-  version: 3.2.1
+  version: 3.2.2
   manager: conda
   platform: linux-aarch64
   dependencies:
-    python: '>=3.10'
-  url: https://files.pythonhosted.org/packages/3f/13/2c23d0ff6afa5e70478bf372a5e2e6289aafb45d9719c4bdaaf5763d25c1/semver-3.2.1-py3-none-any.whl
+    python: '>=3.11'
+  url: https://files.pythonhosted.org/packages/6c/35/c8d60280dd7da801808b151cb31ed01a5058f835582ea097dedc51ef92c2/semver-3.2.2-py3-none-any.whl
   hash:
-    md5: a4267fecadaac1f2dafcf24c2a29e8b4
-    sha256: 51f2a9e3d7104549ee62a6e8951a9bcec81d4b9b99b4525b268ce2d42f137278
+    md5: 49fd6d02d13ce67fa7fa95c8c0d5125f
+    sha256: 7ae23e812c4c274ddc842d5a4283b24d0da11418c2957ffb0c29220c4c36012c
   category: ci
   optional: true
 - name: semver
-  version: 3.2.1
+  version: 3.2.2
   manager: conda
   platform: osx-64
   dependencies:
-    python: '>=3.10'
-  url: https://files.pythonhosted.org/packages/3f/13/2c23d0ff6afa5e70478bf372a5e2e6289aafb45d9719c4bdaaf5763d25c1/semver-3.2.1-py3-none-any.whl
+    python: '>=3.11'
+  url: https://files.pythonhosted.org/packages/6c/35/c8d60280dd7da801808b151cb31ed01a5058f835582ea097dedc51ef92c2/semver-3.2.2-py3-none-any.whl
   hash:
-    md5: a4267fecadaac1f2dafcf24c2a29e8b4
-    sha256: 51f2a9e3d7104549ee62a6e8951a9bcec81d4b9b99b4525b268ce2d42f137278
+    md5: 49fd6d02d13ce67fa7fa95c8c0d5125f
+    sha256: 7ae23e812c4c274ddc842d5a4283b24d0da11418c2957ffb0c29220c4c36012c
   category: ci
   optional: true
 - name: semver
-  version: 3.2.1
+  version: 3.2.2
   manager: conda
   platform: osx-arm64
   dependencies:
-    python: '>=3.10'
-  url: https://files.pythonhosted.org/packages/3f/13/2c23d0ff6afa5e70478bf372a5e2e6289aafb45d9719c4bdaaf5763d25c1/semver-3.2.1-py3-none-any.whl
+    python: '>=3.11'
+  url: https://files.pythonhosted.org/packages/6c/35/c8d60280dd7da801808b151cb31ed01a5058f835582ea097dedc51ef92c2/semver-3.2.2-py3-none-any.whl
   hash:
-    md5: a4267fecadaac1f2dafcf24c2a29e8b4
-    sha256: 51f2a9e3d7104549ee62a6e8951a9bcec81d4b9b99b4525b268ce2d42f137278
+    md5: 49fd6d02d13ce67fa7fa95c8c0d5125f
+    sha256: 7ae23e812c4c274ddc842d5a4283b24d0da11418c2957ffb0c29220c4c36012c
   category: ci
   optional: true
 - name: semver
-  version: 3.2.1
+  version: 3.2.2
   manager: conda
   platform: win-64
   dependencies:
-    python: '>=3.10'
-  url: https://files.pythonhosted.org/packages/3f/13/2c23d0ff6afa5e70478bf372a5e2e6289aafb45d9719c4bdaaf5763d25c1/semver-3.2.1-py3-none-any.whl
+    python: '>=3.11'
+  url: https://files.pythonhosted.org/packages/6c/35/c8d60280dd7da801808b151cb31ed01a5058f835582ea097dedc51ef92c2/semver-3.2.2-py3-none-any.whl
   hash:
-    md5: a4267fecadaac1f2dafcf24c2a29e8b4
-    sha256: 51f2a9e3d7104549ee62a6e8951a9bcec81d4b9b99b4525b268ce2d42f137278
+    md5: 49fd6d02d13ce67fa7fa95c8c0d5125f
+    sha256: 7ae23e812c4c274ddc842d5a4283b24d0da11418c2957ffb0c29220c4c36012c
   category: ci
   optional: true
 - name: send2trash
