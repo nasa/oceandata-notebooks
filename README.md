@@ -39,7 +39,7 @@ Note that our [CONTRIBUTING.md](CONTRIBUTING.md) doc is written for project main
 
 In addition to the above guidance about editing notebooks:
 
-- Create a new notebook by copying the [COPYME.ipynb](COPYMY.ipynb) template into a suitable location under `notebooks/` (not under `docs/notebooks/`).
+- Create a new notebook by copying the [COPYME.ipynb](COPYME.ipynb) template into a suitable location under `notebooks/` (not under `docs/notebooks/`).
 - When you save your new notebook, watch for a new markdown file (.md) to appear in the `docs/notebooks/` folder and add that file to a commit.
 
 Notebooks submitted to the Help Hub should follow our style guide as closely as possible to ensure a polished and consistent look for all published material. Reviewers should also reference the guide when editing submitted content. The timeline for reviews of new notebooks should be around 2 weeks.
