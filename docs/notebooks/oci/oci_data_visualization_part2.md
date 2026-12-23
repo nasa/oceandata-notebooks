@@ -765,7 +765,8 @@ You have completed the notebook on PACE data visualization!
 
 +++
 
-<b>Test what you learned in this notebook!</b>
+::::{admonition} Test what you learned in this notebook!
+:class: note
 
 <details><summary>1. You made a quick plot with <code>.plot.imshow()</code> but can't see much. What's the fastest fix?</summary>Add <code>robust=True</code> to remove outliers automatically. For more control, use <code>.clip()</code> with the variable's <code>valid_min</code> and <code>valid_max</code> attributes.</details>
 
@@ -776,4 +777,7 @@ You have completed the notebook on PACE data visualization!
 <details><summary>4. Why does the Prochlorococcus timeline use a second y-axis (<code>twinx</code>)?</summary>Prochlorococcus has much higher concentrations (cells/ml) than Synechococcus and Picoeukaryotes. A second axis lets you see all three trends clearly without one dominating the scale.</details>
 
 <details><summary>5. The daily timeline looks noisy. How do you smooth it to monthly averages?</summary>Use <code>.resample(date='MS').mean()</code>, where <code>'MS'</code> stands for the month's starting day. This groups the data by month and calculates the mean for each group.</details>
+
+::::
+
 +++
