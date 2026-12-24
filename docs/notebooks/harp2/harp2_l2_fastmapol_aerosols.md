@@ -247,7 +247,7 @@ In the print out of the dataset, we can see that the L2 HARP2 FastMAPOL product 
 
 Since we merged the two suites, let's explore continuous aerosol retrievals regardless of the underlying surface type. From the list above, we will look at three relevant variables: aerosol optical thickness (AOT, also referred to as aerosol optical depth, AOD, throughout this tutorial), aerosol single scattering albedo (SSA), and aerosol fine mode volume fraction (FVF). The shapes of the `aot` and `ssa` variables show us they are 3-dimensional, corresponding to (row, column, wavelength). HARP2 collects data at wavelengths = `[440.159, 549.465, 664.564, 865.283]`. Note that `fvf` is a 2D variable, as it has no wavelength dependence. 
 
-In this example, we'll visualize the aerosol properties for a scene observed during the LA wild fires, which occured in early 2025. The scene has two visible high AOD events occuring at the same time, which show HARP2's aerosol capabilities well. We can plot these and investigate the properties of each event to better characterize them.
+In this example, we'll visualize the aerosol properties for a scene observed during the LA wild fires, which occurred in early 2025. The scene has two visible high AOD events occurring at the same time, which show HARP2's aerosol capabilities well. We can plot these and investigate the properties of each event to better characterize them.
 
 First, let's take a look at the AOD at 550 nm:
 
