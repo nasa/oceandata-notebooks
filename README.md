@@ -48,7 +48,7 @@ Notebooks submitted to the Help Hub should follow our style guide as closely as 
 
 Jupyter Notebooks (.ipynb) can be challenging to manage in a collaborative code repositories because their outputs and metadata often create noisy diffs that make edits difficult to review and merge.
 The MyST Markdown (.md) files we use to store notebooks do not include these outputs or metadata, which works better for collaboration via Git repositories.
-By storing only the MyST Markdown file in the repository, contributos can retain a clean, reviewable record of code and narrative while keeping outputs and metadata out of version control.
+By storing only the MyST Markdown file in the repository, contributors can retain a clean, reviewable record of code and narrative while keeping outputs and metadata out of version control.
 MyST Markdown can also be edited in any text editor, including directly on GitHub.
 
 What does this mean for authors and reviewers?

@@ -31,7 +31,7 @@ This tutorial demonstrates accessing and analyzing NASA ocean color data using P
 1. [NASA's Earthdata Search](https://search.earthdata.nasa.gov/search)
 1. [NASA's CMR API](https://cmr.earthdata.nasa.gov/search/site/docs/search/api.html)
 1. [OB.DAAC OPENDAP](https://oceandata.sci.gsfc.nasa.gov/opendap/)
-1. [OB.DAAC File Search](https://oceandata.sci.gsfc.nasa.gov/api/file_search_help)
+1. [OB.DAAC File Search](https://oceandata.sci.gsfc.nasa.gov/file_search/help/)
 
 In this tutorial, we will focus on using `earthaccess` Python module to access MODIS Aqua ocean color data through NASA's Common Metadata Repository (CMR), a metadata system that catalogs Earth Science data and associated metadata records. The level 2 dataset of MODIS Aqua is one of the most popular datasets of OB.DAAC. Here we will use MODIS Aqua L2 Chlorophyll *a* data of the Chesapeake Bay as an example.
 The standard NASA ocean color Chlorophyll *a* algorithm is described in the [Algorithm Theoretical Basis Document (ATBD)](https://www.earthdata.nasa.gov/apt/documents/chlor-a/v1.0).
@@ -87,7 +87,7 @@ auth = earthaccess.login(persist=True)
 
 The MODIS instrument, on board the Aqua satellite, collects ocean color data, processed from Level-1 through Level-4 and distributed by the OB.DAAC. In this example, we will use the standard Chlorophyll a data from Level-2 (L2) ocean color files. To find data we will use the `earthaccess` Python library to search on NASA's CMR API.
 
-NASA data collections, i.e. a series of related granules, are discoverable with `earthaccess.search_datasets`. Various search parameters can be used to search collections and granules using metadata attributes. See more details [here](https://github.com/nsidc/earthaccess/blob/main/notebooks/Demo.ipynb). Below, CMR Catalog are queried to find collections with **"L2 ocean color"** keyword in them, with the **MODIS** instrument. The returned response can be used to retrieve the `ShortName` and `concept-id` for each dataset.
+NASA data collections, i.e. a series of related granules, are discoverable with `earthaccess.search_datasets`. Various search parameters can be used to search collections and granules using metadata attributes. See more details [here](https://earthaccess.readthedocs.io/en/latest/user/howto/search-datasets-using-keywords/). Below, CMR Catalog are queried to find collections with **"L2 ocean color"** keyword in them, with the **MODIS** instrument. The returned response can be used to retrieve the `ShortName` and `concept-id` for each dataset.
 
 ```{code-cell} ipython3
 results = earthaccess.search_datasets(

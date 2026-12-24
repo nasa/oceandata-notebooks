@@ -40,7 +40,7 @@ This tutorial demonstrates accessing and analyzing NASA ocean color data from th
 1. [NASA's Earthdata Search](https://search.earthdata.nasa.gov/search)
 2. [NASA's CMR API](https://cmr.earthdata.nasa.gov/search/site/docs/search/api.html)
 3. [OB.DAAC OPENDAP](https://oceandata.sci.gsfc.nasa.gov/opendap/)
-4. [OB.DAAC File Search](https://oceandata.sci.gsfc.nasa.gov/api/file_search_help)
+4. [OB.DAAC File Search](https://oceandata.sci.gsfc.nasa.gov/file_search/help/)
 
 In this tutorial, we will focus on using `earthaccess` Python module to access ocean color data through NASA's Common Metadata Repository (CMR), a metadata system that catalogs Earth Science data and associated metadata records.
 
