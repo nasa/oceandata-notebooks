@@ -1,6 +1,11 @@
 #!/bin/bash
 set -e
 conda update --yes --quiet --name base conda
+
 # until conda-lockfiles 0.2.3 (see https://github.com/conda/conda-lockfiles/issues/197)
-conda run --name base pip install git+https://github.com/conda/conda-lockfiles.git@7c6412c87c2ac372e57e9cf195f75d93c3b3cc49
+git clone --filter=blob:none --no-checkout https://github.com/conda/conda-lockfiles.git
+git -C conda-lockfiles checkout 7c6412c87c2ac372e57e9cf195f75d93c3b3cc49
+conda run --name base conda pypi convert --output-folder ./ ./conda-lockfiles
+conda install --name base ./conda-lockfiles-*.conda
+
 conda clean --yes --all --force-pkgs-dirs
