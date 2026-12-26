@@ -19,30 +19,30 @@ You should already be familiar with the [README](README.md).
 This guide provides additional information on the structure of this repository and maintainer tasks.
 Maintainers are responsible for:
 1. ensuring the reproducible environment configuration is correct, and
-2. publishing the notebooks to [GitHub Pages] as the [Help Hub] (a.k.a releasing!).
+2. publishing the notebooks to [GitHub Pages] as the [Help Hub].
 
 > [!IMPORTANT]
 >
 > This guide is an executable MyST Markdown file: use right-click > "Open With" > "Notebook" to open,
 > and select the `bash` kernel to run code cells on JupyterLab.
 
-The following sections relate to the content of this repository as follows:
+The contents of this repository relate to the sections of this guide as follows:
 
 ```shell
 .
 ├── CONTRIBUTING.md          # (this document)
-├── container
-│   └── conda-lock.yml       # -> Reproducible Environment
 ├── docs                     # -> GitHub Pages Website
-├── pyproject.toml           # -> Dependencies
-└── .pre-commit-config.yaml  # -> Automation and Checks
+├── environment*.yml         # -> Dependencies
+├── conda-lock.yml           # -> Reproducible Environment
+├── container                # -> Container Image
+└── .github                  # -> Automation and Checks
 ```
 
 [OB]: https://www.earthdata.nasa.gov/centers/ob-daac
 [Help Hub]: https://nasa.github.io/oceandata-notebooks
 [GitHub Pages]: https://docs.github.com/en/pages
 
-+++ {"jp-MarkdownHeadingCollapsed": true}
++++
 
 ## GitHub Pages Website
 
@@ -181,13 +181,13 @@ python -m http.server -d docs/_build/html
 
 +++
 
-### Temporary
+### DVC Remote Credentials (temporary)
 
 +++
 
-(this won't be necessary with AWS CodeBuilder, and maybe there's some other solution)
+This won't be necessary if we set up AWS CodeBuilder to build the website.
 
-The temporary credentials shown after running the next block in a Python console must be recorded at [GitHub Secrets](https://github.com/nasa/oceandata-notebooks/settings/secrets/actions).
+The temporary credentials shown after running the next block in a Python console must be recorded at [GitHub Secrets](https://github.com/nasa/oceandata-notebooks/settings/secrets/actions) before pushing commits that include an update to `docs/_cache.yml`.
 
 ```{code-cell} ipython3
 python -c '
@@ -212,34 +212,68 @@ print("AWS_SESSION_TOKEN:", secrets["SessionToken"], sep="\n", end="\n\n")
 '
 ```
 
-### Publish (a.k.a. Release)
-
-+++
-
-Website updates occur automatically whenever a pull request to main is merged.
-The `.github/workflows/deploy-website.yaml` file provides this instruction to GitHub Actions.
-
-+++
-
 ## Dependencies
 
 +++
 
-For every `import` statement, or if a notebook requires a package to be installed for a backend (e.g. h5netcdf),
-make sure the package is listed in the list called `notebooks` under the `project.optional-dependencies` table in `pyproject.toml`.
-The other lists in that table provide additional dependencies needed for a working JupyterLab, for our container image, or for GitHub workflows.
+For every `import` statement, or if a notebook otherwise needs a package installed (e.g. `h5netcdf` as a reader for `xarray`),
+make sure the requested package is listed in `environment.yml` with a minimum version.
+This environment file, along with several others, lists the packages we use in different scenarios:
 
-1. `pyproject.toml` lists all the packages requested for installation (add dependencies to this file)
-1. `container/environment.yml` sets the Python version used by `repo2docker` (update Python version here)
-1. `container/conda-lock.yml` is a multi-platform lockfile used to build a container image and to share with users (do not manually edit)
-1. `docs/conda-lock.yml` is a multi-platform lockfile to share with users (do not manually edit)
+1. `environment.yml`: everything the tutorials need to run, and nothing else
+1. `environment-lab.yml`: adds a working JupyterLab (see `environment-lab.yml`) and extensions
+1. `environment-hub.yml`: adds additional utility to the image built for use as a JupyterHub server
+1. `environment-ci.yml`: a minimal tool suite for the workflows run by GitHub Actions
+1. `container/environment.yml`: this has one job, which is to manage the Python version
+
+> [!IMPORTANT]
+>
+> To update any dependency, increase the minimum version requirement for that package in the appropriate environment file.
+
+
+The dependencies are searched for in three channels: [conda-forge], [conda-pypi], and a self-hosted [wheel channel]. The conda-pypi channel provides "pure Python" packages, and comes before conda-forge in priority order when the environment is solved. The self-hosted wheel channel is first in priority order, but only provides wheels for pure Python packages that are not on PyPI (e.g. `gpig`). Use of the `<channel>::` specification for a given dependency is discouraged, but may be required until a fix lands somewhere else.
+
+[conda-forge]: https://conda-forge.org/packages/
+[conda-pypi]: https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/install-packages-from-pypi.html
+[wheel channel]: https://conda.github.io/conda-pypi/features/#wheel-channels
 
 +++
 
 ## Reproducible Environment
 
++++
+
+The `conda-lock.yml` file records all packages, with explicit versions, needed by Help Hub users, contributors, and maintainers.
+It includes the packages specified in the `environment*.yml` files, along with all their dependencies.
+The [conda-lock] tool generates this file, and it is the source for three additional lockfiles used in the following:
+
+1. `container/conda-lock.yml` defines the "notebook" environment built into the container image
+1. `docs/conda-lock.yml` is a multi-platform lockfile to share with users
+1. `.github/conda-lock.yml` has only what the workflows run by GitHub Actions require
+
+The `conda` and `mamba` commands can create environments from any of these three lockfiles. The top-level `conda-lock.yml` file, however, includes multiple categories and is not currently useable by `conda create`.
+
+[conda-lock]: https://conda.github.io/conda-lock/
+
++++
+
+If any dependency list is updated in any environment file,
+then new lockfiles should be generated, a new image built, and the new image tested by executing all the notebooks.
+Realistically, that's unlikely to be done manually for every change,
+but it really must be done before updating the `latest` tag on the GitHub Container Registry.
+
 ```{code-cell} ipython3
-export DOCKER_HOST="unix:///var/folders/jg/_tm8_80s5w71t47zqy_64bzc0000gp/T/podman/podman-machine-default-api.sock"
+export DOCKER_HOST="unix://$(podman machine inspect --format '{{json .ConnectionInfo.PodmanSocket.Path}}')"
+```
+
+```{code-cell} ipython3
+:scrolled: true
+
+repo2docker \
+  --Repo2Docker.platform=linux/arm64 \
+  --subdir container \
+  --no-run \
+  $PWD
 ```
 
 ```{code-cell} ipython3
@@ -249,7 +283,7 @@ repo2docker \
   --Repo2Docker.platform=linux/arm64 \
   --volume "$PWD:/srv/lock" \
   --subdir container \
-  $PWD sh -c 'LOCK="$PWD/lock"; cd /srv/lock; $LOCK'
+  $PWD sh -c 'LOCK="$PWD/lock"; cd /srv/lock; echo $LOCK'
 ```
 
 ```{code-cell} ipython3
@@ -257,51 +291,10 @@ repo2docker \
 
 repo2docker \
   --Repo2Docker.platform=linux/arm64 \
-  --appendix "$(<container/appendix-test)" \
+  --appendix "$(<container/appendix)" \
   --subdir container \
   --no-run \
   $PWD
-```
-
-```{code-cell} ipython3
-
-```
-
-The `conda-lock.yml` file records all packages, locked to explicit versions, used by Help Hub contributors and in the container image.
-It includes the packages specified in `pyproject.toml` and multiple `environment-*.yml` files, along with all their dependencies.
-The [conda-lock] tool generates this file, and `mamba` can install the packages it specifies in a conda [environment].
-
-The `conda-lock.yml` file includes multiple categories of dependencies; the container image is built with all but the `tools` category.
-If you are running this guide from the image, to get the additional tools used below, install them with `mamba`.
-
-[conda-lock]: https://conda.github.io/conda-lock/
-[environment]: https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html
-
-+++
-
-If any package needs to be updated, e.g. `earthaccess`, then edit the following cell as needed and run it.
-
-```{raw-cell}
-# cell type is "Raw" for optional use
-conda-lock lock --lockfile container/conda-lock.yml --update earthaccess
-```
-
-If any dependency list is updated in `pyproject.toml` or any `environment-*.yml` file,
-then a new lock file should be generated, a new image built, and the new image used to execute all the notebooks (see below).
-Realistically, that's unlikely to be done manually for every change,
-but it really must be done before updating the `latest` tag on the GitHub Container Registry.
-
-```{raw-cell}
-:scrolled: true
-
-# cell type is "Raw" for optional use
-conda-lock lock --without-cuda --lockfile container/conda-lock.yml \
-  --file pyproject.toml \
-  --file environment-container.yml \
-  --file environment-jupyter.yml \
-  --file environment-notebooks.yml \
-  --file environment-tools.yml \
-  --file container/environment.yml
 ```
 
 The `container` folder has additional configuration files that [repo2docker] uses to build the container image.
@@ -320,11 +313,30 @@ repo2docker \
 [repo2docker]: https://repo2docker.readthedocs.io/
 [repo2docker-action]: https://github.com/marketplace/actions/repo2docker-action
 
-+++ {"jp-MarkdownHeadingCollapsed": true}
++++
+
+wheel channel
+
+```{code-cell} ipython3
+export DOCKER_HOST="unix://$(podman machine inspect --format '{{json .ConnectionInfo.PodmanSocket.Path}}')"
+```
+
+```{code-cell} ipython3
+:scrolled: true
+
+repo2docker \
+  --Repo2Docker.platform=linux/arm64 \
+  --appendix "$(<container/appendix)" \
+  --subdir container \
+  --no-run \
+  $PWD
+```
 
 ## Automation and Checks (WIP)
 
-+++
+```{code-cell} ipython3
+build-lockfiles
+```
 
 We use several automations to get improve code formatting, and run checks or update.
 These are implemented using the [pre-commit] tool from the development environment.
