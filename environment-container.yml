@@ -1,8 +1,0 @@
-channels:
-  - conda-forge
-dependencies:
-  - python  # TODO: empty list is an error
-  - awscli>=2.35.9  # [linux]
-  - jupyter-server-proxy>=4.6.0  # [linux]  
-  - jupyter-sshd-proxy>=0.3.0  # [linux]
-category: container
